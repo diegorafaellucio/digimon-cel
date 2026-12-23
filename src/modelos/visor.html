@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digimon World Cel • Modelos 3D</title>
+<style>
+  :root{color-scheme:dark;font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:#f3f9ff;background:#080f1d;--teal:#69f4dc;--sky:#aac6da;--line:#29455e;--gold:#ffda80}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 25% 0,#16334a,transparent 60%),linear-gradient(125deg,#0b1628,#080f1d)}
+  main{width:min(1640px,95%);margin:auto;padding:clamp(14px,2.5vh,32px) 0}
+  header,.actions,.group,footer,.ref,.tools,.views{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{padding-left:60px;position:relative}
+  .brand svg{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;color:var(--teal)}
+  h1{margin:2px 0 0;line-height:1.12;font-size:clamp(26px,2.65vw,40px);letter-spacing:-.035em}
+  small,.kicker{display:block;font-size:11px;text-transform:uppercase;color:var(--teal);letter-spacing:.16em;font-weight:700}
+  .kicker{color:var(--sky);margin-bottom:5px;letter-spacing:.1em}
+  button,select{font:600 14px/1.2 "Segoe UI",system-ui,sans-serif;color:inherit;background:#172941;border:1px solid #385672;padding:0 14px;border-radius:9px;cursor:pointer;height:42px}
+  select{width:162px;background:#122339}
+  #ator{width:clamp(224px,20vw,306px)}
+  button:hover,select:hover{background:#233e58;border-color:#82b6ca;color:white}
+  button[aria-pressed=true]{border-color:#459b99;color:var(--teal);background:#113b45}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  #stage{height:clamp(336px,calc(100svh - 326px),925px);display:grid;grid-template-columns:1fr 1fr;position:relative;border:1px solid #477083;border-radius:19px;margin:18px 0 12px;overflow:hidden;background:#101b29;touch-action:none;cursor:grab;user-select:none;box-shadow:0 12px 36px #030a1638}
+  #stage:active{cursor:grabbing}
+  .view{--glow:93,157,232;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 72%,rgba(var(--glow),.34),transparent 68%),linear-gradient(180deg,#0e1c30,#19334c 80%,#0d1d31)}
+  .view+.view{--glow:76,239,211;border-left:1px solid #507b8d;background-color:#0b2b39}
+  .view::before,.view::after{content:"";position:absolute;pointer-events:none}
+  .view::before{inset:0;background:linear-gradient(90deg,#d1f1ff12 1px,transparent 1px),linear-gradient(#d1f1ff12 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(155deg,#0008,transparent 35%,transparent 64%,#000)}
+  .view::after{bottom:6%;left:18%;width:64%;height:14%;border-radius:50%;background:radial-gradient(ellipse,#04112694,transparent 55%,rgba(var(--glow),.16));border:1px solid rgba(var(--glow),.49);box-shadow:0 0 0 6px rgba(var(--glow),.06),0 0 30px rgba(var(--glow),.15)}
+  .caption{position:absolute;top:4%;left:4%;z-index:2;pointer-events:none;font-size:clamp(15px,1.4vw,21px);line-height:1.18;text-shadow:0 1px 6px #101520;padding:4px 12px;border-left:3px solid rgba(var(--glow),.95);background:linear-gradient(90deg,#0b1a2ec9,transparent)}
+  .caption span{display:block;font-size:13px;font-weight:500;color:#d0e1ef;margin-top:3px}
+  #material{font-weight:600;color:#ffda80}
+  #nivel{color:var(--teal)}
+  #stage canvas{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
+  #erro{position:absolute;top:40%;left:5%;right:5%;z-index:3;color:var(--gold);text-align:center}
+  #stage.solo{grid-template-columns:1fr}
+  #stage.solo .view:first-child{display:none}
+  #stage.solo .view+.view{border-left:none}
+  #stage.solo .view:after{left:31%;width:38%}
+  #stage.scale{background:radial-gradient(ellipse at 50% 75%,#264d61,#0e1c30)}
+  #stage.scale .view{background:transparent}
+  #stage.scale .view:after{display:none}
+  #stage.scale::after{content:"";background:#80cacd69;position:absolute;height:1px;left:3%;right:3%;bottom:12%}
+  .tools{margin-bottom:12px}
+  .views{gap:3px;border-radius:10px;padding:3px;background:#0b1728;border:1px solid var(--line)}
+  .views button{height:33px;padding:0 12px;border-radius:7px;background:transparent;color:var(--sky);border-color:transparent;font-size:13px}
+  .views button:hover{background:#263e58;color:white}
+  .views button[aria-pressed=true]{color:#082335;background:var(--teal)}
+  #density{width:clamp(100px,12vw,202px);cursor:pointer;accent-color:var(--teal)}
+  #valor{min-width:32px;color:var(--teal);font-weight:700}
+  .actions{gap:8px;justify-content:flex-start}
+  #play{margin-left:auto;color:var(--gold)}
+  .ref{font-size:14px;color:#cee0ef;margin-top:15px}
+  .ref a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+  .ref a:not([hidden])::after{content:" ↗"}
+  footer{font-size:13px;color:var(--sky);margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  @media(max-width:1020px),(max-height:750px){
+    main{padding:13px 0}.brand{padding-left:47px}.brand svg{width:37px}
+    button,select{font-size:13px;padding:0 10px;height:37px}
+    #stage{margin:12px 0 9px;height:clamp(320px,calc(100svh - 264px),650px)}
+    .views button{height:30px;padding:0 9px}.tools,.group{gap:7px}.tools{margin-bottom:9px}
+    .ref,footer{font-size:12px;margin-top:10px;gap:5px 12px}footer{padding-top:8px}
+  }
+  @media(max-width:730px){
+    #stage{height:clamp(255px,46svh,488px)}
+    header>.group{width:100%;display:grid;grid-template-columns:1.5fr 1fr}
+    label{min-width:0}#ator,#clipe{width:100%;min-width:0}
+    .caption{font-size:14px;padding:3px 6px}.caption span{font-size:11px}
+    .tools,.actions,.ref,footer{justify-content:center;text-align:center}
+    #density{width:40vw}#play{margin-left:0}.views{justify-content:center}
+    .views button{padding:0 6px;font-size:12px}
+  }
+</style>
+<main>
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"><path d="M24 3 43 14v20L24 45 5 34V14Z" opacity=".56"/><path d="m24 9 13 8-13 8-13-8Z" fill="currentColor"/><path d="M11 22v9l13 8 13-8v-9M24 26v13"/><path d="M3 12h5v5H3zM40 31h5v5h-5z" fill="#ffda80" stroke="none"/></svg><small>Digimon World Cel</small><h1>Modelos 3D</h1></div>
+    <div class="group">
+      <label><span class="kicker">Personagem</span><select id="ator"></select></label>
+      <label><span class="kicker">Animação</span><select id="clipe"></select></label>
+    </div>
+  </header>
+  <section id="stage" aria-label="Modelos sincronizados. Arraste para girar e use a roda do mouse para aproximar.">
+    <div class="view"><div class="caption"><b id="esquerdo">Original</b><span id="antes"></span></div></div>
+    <div class="view"><div class="caption"><b id="nivel">Refinado</b><span id="depois"></span></div></div>
+    <p id="erro" role="alert"></p>
+  </section>
+  <div class="tools">
+    <div class="views" role="group" aria-label="Ângulo da câmera">
+      <button type="button" data-vista="livre" aria-pressed="true">Livre</button>
+      <button type="button" data-vista="frente" aria-pressed="false">Frente</button>
+      <button type="button" data-vista="costas" aria-pressed="false">Costas</button>
+      <button type="button" data-vista="lado" aria-pressed="false">Lado</button>
+      <button type="button" data-vista="cima" aria-pressed="false">Cima</button>
+      <button type="button" data-vista="baixo" aria-pressed="false">Baixo</button>
+    </div>
+    <div class="group"><label for="density">Detalhe</label><input type="range" id="density" value="2" min="0" max="2" step="1"><output id="valor">16×</output></div>
+  </div>
+  <div class="actions">
+      <button id="solo" aria-pressed="false">Só o novo</button>
+      <button id="escala" aria-pressed="false">Escala com treinador</button>
+      <button id="pintura" aria-pressed="true">Cartoon 3D ligado</button>
+      <button id="wire" aria-pressed="false">Ver malha</button>
+      <button id="play">Pausar</button>
+      <button id="reset">Centralizar</button>
+  </div>
+  <div class="ref"><a href="./Catalogo.html">Catálogo</a><span id="medida"></span><span id="material"></span><a id="referencia" target="_blank" rel="noopener noreferrer" hidden></a></div>
+  <footer><span id="info"></span><span>← → Trocar modelo · Arraste para girar · Roda para aproximar · Espaço pausa</span></footer>
+</main>
+<script id="dados" type="application/json">__DADOS__</script>
+<script>__SCRIPT__</script>
+</html>

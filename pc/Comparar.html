@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digimon World PC · Antes e depois</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091629;color:#f6f5e6;font:16px/1.5 "Segoe UI",sans-serif}
+@font-face{font-family:Nunito;src:url("recursos/NunitoSans-ExtraBold.ttf")}
+main{width:min(1140px,94%);margin:32px auto 80px}h1,h2,button,strong{font-family:Nunito,"Segoe UI",sans-serif}
+header,nav,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.links{justify-content:space-between}
+small{letter-spacing:.12em;color:#6debd3;font-weight:700}
+h1{margin:2px 0 10px;font-size:clamp(28px,4vw,48px);line-height:1.12}h2{margin:32px 0 12px}
+p{color:#c5d4e4;margin:8px 0 15px}button{border:none;background:#1c3856;color:inherit;padding:10px 16px;border-radius:12px;cursor:pointer;font-size:15px}
+button[aria-pressed=true]{background:#68ebd7;color:#0c2033}
+:focus-visible{outline:3px solid #ffcf73;outline-offset:3px}
+a{color:#81edda;text-underline-offset:4px}nav{margin:16px 0}
+#quadro{--x:43%;position:relative;width:min(100%,calc(69vh * var(--razao,1.77778)));margin:auto;background:#142a43;border-radius:16px;overflow:hidden;isolation:isolate}
+#quadro img{display:block;width:100%;pointer-events:none;user-select:none}
+#antes{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#quadro span{position:absolute;top:12px;background:#091629e8;font:14px Nunito,sans-serif;padding:6px 12px;border-radius:10px;left:12px}
+#quadro span+span{left:auto;right:12px;color:#6debd3}
+#divisor{position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:#fff9e6;transform:translateX(-50%)}
+#divisor:after{content:'‹  ›';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;text-align:center;line-height:46px;border-radius:50%;background:#fff9e6;color:#0a223c;font-size:26px;font-weight:bold;box-shadow:0 1px 12px #0006}
+#quadro:focus-within{outline:3px solid #ffcf73;outline-offset:4px}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.links{margin:12px 0 30px;font-size:15px}.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.fotos a{display:block;border-radius:15px;overflow:hidden;background:#132a41;color:#f7f6ee;text-decoration:none}
+.fotos img{width:100%;height:auto;display:block}.fotos strong{display:block;padding:12px 16px}
+.fotos a:hover,button:hover{box-shadow:0 0 0 2px #6debd3}
+@media(max-width:560px){nav{gap:6px}button{font-size:14px;padding:8px}.links{font-size:13px}#quadro span{font-size:12px;top:5px}}
+#progresso{margin-top:50px;padding-top:16px;border-top:1px solid #2e4560}#progresso h2{margin-top:4px}#resumo{background:#142d45;border-radius:16px;padding:20px 24px}#resumo h3{margin:0 0 10px;font:clamp(20px,3vw,30px) Nunito,sans-serif}#resumo p{margin:10px 0 0}progress{height:12px;width:100%;accent-color:#60e8d0;border:0;display:block}progress::-webkit-progress-bar{background:#28425d;border-radius:20px}progress::-webkit-progress-value{background:#60e8d0;border-radius:20px}
+.filtros{margin:22px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}select,input[type=search]{position:static;opacity:1;height:auto;background:#12263c;color:#e7efef;padding:11px 12px;border-radius:9px;border:1px solid #36526f;font:inherit;cursor:auto;width:auto}
+input[type=search]{flex:1;min-width:180px}input[type=search]::placeholder{color:#aec2d6}
+details{border-bottom:1px solid #25405a}summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1.7fr 1.3fr 1fr;gap:12px;align-items:center;padding:14px 8px}summary:hover{background:#10253e}summary strong:before{content:'+ ';color:#63e8d4}details[open] summary strong:before{content:'− '}summary span{color:#d2e0e9;font-size:14px;text-align:right}summary progress{height:8px}.linha{display:grid;grid-template-columns:1fr 2fr 1.3fr .8fr 1.6fr;gap:12px;background:#10253b;padding:9px 12px;font-size:15px;color:#c9d7e5}.linha:nth-child(odd){background:#132b42}.linha b{font-weight:600;color:#ffcf73}.linha b.ok{color:#6debd3}.linha code{color:#d4e7fa}#filtroInfo{margin:12px 0;color:#aec2d6;font-size:14px}#progresso .links{margin-top:20px}
+nav{gap:8px;align-content:flex-start;max-height:118px;overflow-y:auto;scrollbar-color:#52718a #10253d;padding:6px;margin:5px -6px 14px}
+#comparacoes{margin:12px 0 6px}#quantidadePares{color:#93ddd8;font-variant-numeric:tabular-nums;min-width:110px}
+nav button{padding:9px 13px}nav button:disabled{opacity:.6;cursor:default;box-shadow:none}
+#quadro input[type=range]{appearance:none;background:transparent}
+#quadro input[type=range]::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#quadro input[type=range]::-moz-range-thumb{width:1px;height:100%;border:0}
+#numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px 20px;margin:18px 0 6px}
+#numeros span{display:flex;gap:10px;align-items:center;color:#e8eff7}
+#numeros strong{font-size:26px;color:#6debd3;line-height:1.2}
+#numeros .pendente strong{color:#ffcf73}
+.dupla{display:grid;grid-template-columns:3fr 4fr;gap:16px;align-items:start}.dupla img{width:100%;display:block;border-radius:12px;margin-top:10px}.dupla a{text-decoration:none;font:18px Nunito,sans-serif}.dupla a:first-child img{image-rendering:pixelated}#menus select{max-width:100%}#menus{margin-top:36px}#menus h2{margin-top:4px}
+@media(max-width:720px){.dupla{grid-template-columns:1fr}.dupla a:first-child img{max-width:480px}}
+#campanha{border-top:1px solid #2e4560;margin-top:48px;padding-top:20px}#campanha h2{margin:4px 0 16px}#campanha h3{font:21px Nunito,sans-serif;color:#6debd3;margin:0 0 10px}
+#marcos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-bottom:20px}
+#marcos div{display:grid;align-content:start;gap:6px;background:#142d45;padding:14px 16px;border-radius:12px}#marcos span{color:#ffcf73;font-size:14px}#marcos .feito span{color:#6debd3}
+[hidden]{display:none!important}
+@media(max-width:640px){.linha{grid-template-columns:1fr 2fr 1.15fr;gap:6px}.linha span:last-child{grid-column:2/4}.filtros>*{width:100%}summary{grid-template-columns:1fr 1fr}summary progress{grid-row:2;grid-column:1/3}.filtros select{width:100%}nav button{font-size:14px;padding:8px 10px}}
+</style>
+<main>
+<header><div><small>DIGIMON WORLD  /  PC</small><h1>Antes e depois</h1></div><div><a href="Progresso.html">Progresso e previsão</a>　<a href="#menus">Menus do PS1 e PC</a>　<a href="#mapa-MGEN07">Monte Infinito</a>　<a href="#monte">Batalhas no monte</a>　<a href="#desfecho">Final</a>　<a href="#copias">Dimensão secreta</a>　<a href="#mapa-ROOM02">Banco de itens</a>　<a href="#nanimon">Nanimon e os chaveiros</a>　<a href="#bosque">Bosque e jornal</a>　<a href="#gelo">Terra Gelada</a>　<a href="#curling">Curling</a>　<a href="#restaurante">Restaurante e vitrola</a>　<a href="#mapa-TWNA13">Vila em 3D</a>　<a href="#expresso">Expresso</a>　<a href="#mapa-interface-duelo">Dois disparos</a>　<a href="#mapa-interface-combate">Duelo de Agumon</a>　<a href="#mapa-interface-grupo">Red Inferno</a>　<a href="#mapa-interface-merito">Trocas de cartas</a>　<a href="#pantano">Pântano e névoa</a>　<a href="#arena">Arena de Greymon</a>　<a href="#copa">Copa dos Besouros</a>　<a href="#horta">Horta</a>　<a href="#mapa-TWNB05">Praça em 3D</a>　<a href="#pesca">Pesca</a>　<a href="#mapa-YAKA11A">Mansão</a>　<a href="#mansao">Missão de Myotismon</a>　<a href="#mapa-GCAN11">Loja do cânion</a>　<a href="#turno">Negociação</a>　<a href="#mapa-MIST01">Floresta Nebulosa</a>　<a href="#mapa-STIC01">Pântano</a>　<a href="#mapa-OMOC01">Cidade dos Brinquedos</a>　<a href="#brinquedos">Resgate de Hagurumon</a>　<a href="#campanha">Recrutamentos</a>　<a href="#progresso">Progresso por região</a>　<a href="LEIA-ME.md">Guia</a></div></header>
+<div class="filtros" id="comparacoes">
+<label for="pesquisarPar">Comparar</label>
+<input type="search" id="pesquisarPar" placeholder="Nome ou código do mapa" aria-controls="opcoesPares">
+<select id="grupoPares" aria-label="Filtrar comparações">
+<option value="">Todas as comparações</option>
+<option value="neve">Terra Gelada e Santuário</option>
+<option value="FRZL">Terra Gelada</option>
+<option value="ICSA">Santuário de Gelo</option>
+<option value="BETL">Terra dos Besouros</option>
+<option value="GOMI">Ferro-velho</option>
+<option value="GKYO">Santuário do lago</option>
+<option value="OMOC">Cidade dos Brinquedos</option>
+<option value="GCAN">Grande Cânion</option>
+<option value="MIST">Floresta Nebulosa</option>
+<option value="STIC">Pântano de Geko</option>
+<option value="YAKA">Mansão de Overdell</option>
+<option value="CHKA">Cripta</option>
+<option value="SAIB">Laboratório subterrâneo</option>
+<option value="MGEN">Monte Infinito</option>
+<option value="TWNA">Entrada da cidade</option>
+<option value="TWNB">Praça da cidade</option>
+<option value="ROOM">Interiores da cidade</option>
+<option value="TEND">Despedida na cidade</option>
+<option value="interface">Menus, combate, álbum e mérito</option>
+</select>
+<span id="quantidadePares" role="status"></span>
+</div>
+<nav id="opcoesPares" aria-label="Comparações"><button aria-pressed="true">Menu clássico</button><button aria-pressed="false">Combate</button><button aria-pressed="false">Disparos simultâneos</button><button aria-pressed="false">Duelo em movimento</button><button aria-pressed="false">Red Inferno no gelo</button><button aria-pressed="false">Mérito</button><button aria-pressed="false">Prêmios do Shogun</button><button aria-pressed="false">Fábrica</button><button aria-pressed="false">Selva Tropical 1</button><button aria-pressed="false">Selva Tropical 2</button><button aria-pressed="false">Terra Congelada 1</button><button aria-pressed="false">Terra Congelada 2</button><button aria-pressed="false">Academia Verde</button><button aria-pressed="false">Selva Tropical 3</button><button aria-pressed="false">Selva Tropical 4</button><button aria-pressed="false">Floresta Amida</button><button aria-pressed="false">Clínica</button><button aria-pressed="false">Selva Tropical 0</button><button aria-pressed="false">Selva Tropical 5</button><button aria-pressed="false">Monte Panorama</button><button aria-pressed="false">Alojamento</button><button aria-pressed="false">Lago subterrâneo</button><button aria-pressed="false">Passagem</button><button aria-pressed="false">Lava</button><button aria-pressed="false">Meramon</button><button aria-pressed="false">Atalho</button><button aria-pressed="false">Tesouros</button><button aria-pressed="false">Entrada da mina</button><button aria-pressed="false">Cruzamento</button><button aria-pressed="false">Fundo do vulcão</button><button aria-pressed="false">Galeria superior</button><button aria-pressed="false">Rio solidificado</button><button aria-pressed="false">Câmara superior</button><button aria-pressed="false">Câmara inferior</button><button aria-pressed="false">Escavação</button><button aria-pressed="false">Passagem sul</button><button aria-pressed="false">Álbum de cartas</button><button aria-pressed="false">Loja de itens</button><button aria-pressed="false">Segundo andar</button><button aria-pressed="false">Máquinas da savana</button><button aria-pressed="false">Clareira da feira</button><button aria-pressed="false">Feira de cartas</button><button aria-pressed="false">Caminho da feira</button><button aria-pressed="false">Porto da Cidade Fatorial</button><button aria-pressed="false">Rua das tubulações</button><button aria-pressed="false">Centro da Cidade Fatorial</button><button aria-pressed="false">Posto de Guardromon</button><button aria-pressed="false">Portão da Savana</button><button aria-pressed="false">Sala de Andromon</button><button aria-pressed="false">Ala das máquinas</button><button aria-pressed="false">Central restaurada</button><button aria-pressed="false">Central danificada</button><button aria-pressed="false">Pátio industrial</button><button aria-pressed="false">Oficina de Guardromon</button><button aria-pressed="false">Esgoto superior</button><button aria-pressed="false">Esgoto inferior</button><button aria-pressed="false">Ponte invisível</button><button aria-pressed="false">Elevador da fortaleza</button><button aria-pressed="false">Elevador do cânion</button><button aria-pressed="false">Platô de Shellmon</button><button aria-pressed="false">Lago de Shellmon</button><button aria-pressed="false">Guarita de Agumon</button><button aria-pressed="false">Fundo do cânion</button><button aria-pressed="false">Queda do penhasco</button><button aria-pressed="false">Estrada dos bandidos</button><button aria-pressed="false">Estrada após a queda</button><button aria-pressed="false">Passagem do cânion</button><button aria-pressed="false">Ninho de Birdramon</button><button aria-pressed="false">Entrada da fortaleza</button><button aria-pressed="false">Corredor dos guardas</button><button aria-pressed="false">Salão de Agumon</button><button aria-pressed="false">Refúgio de Ogremon</button><button aria-pressed="false">Tesouro da fortaleza</button><button aria-pressed="false">Caverna da Praia</button><button aria-pressed="false">Nova fortaleza</button><button aria-pressed="false">Enseada de Whamon</button><button aria-pressed="false">Pista de curling</button><button aria-pressed="false">Árvore de Etemon</button><button aria-pressed="false">Base da árvore oca</button><button aria-pressed="false">Praia de Coelamon</button><button aria-pressed="false">Ponta de pesca do lago</button><button aria-pressed="false">Terraço do Túnel da Broca</button><button aria-pressed="false">Praia de pesca</button><button aria-pressed="false">Ponte da floresta</button><button aria-pressed="false">Ponte quebrada</button><button aria-pressed="false">Caminho de Overdell</button><button aria-pressed="false">Cemitério de Overdell</button><button aria-pressed="false">Estrada do litoral</button><button aria-pressed="false">Portão da Cidade Fatorial</button><button aria-pressed="false">Fundos da fábrica</button><button aria-pressed="false">Clareira de Biyomon</button><button aria-pressed="false">Resgate de Patamon</button><button aria-pressed="false">Encruzilhada da savana</button><button aria-pressed="false">Treino de Leomon</button><button aria-pressed="false">Santuário de Leomon</button><button aria-pressed="false">Galeria dos cristais</button><button aria-pressed="false">Entrada do Bosque Antigo</button><button aria-pressed="false">Pântano dos dinossauros</button><button aria-pressed="false">Margem de Brachiomon</button><button aria-pressed="false">Passagem de Tyrannomon</button><button aria-pressed="false">Ravina das engrenagens</button><button aria-pressed="false">Túnel de ossos</button><button aria-pressed="false">Espinha fossilizada</button><button aria-pressed="false">Refúgio do meteoro</button><button aria-pressed="false">Portal do crânio</button><button aria-pressed="false">Trilha do Monte Panorama</button><button aria-pressed="false">Placa da savana</button><button aria-pressed="false">Caminho dos penhascos</button><button aria-pressed="false">Clareira de esporos</button><button aria-pressed="false">Penhasco fechado</button><button aria-pressed="false">Passagem de Drimogemon</button><button aria-pressed="false">Círculos misteriosos</button><button aria-pressed="false">Cruzamento da Terra Gelada</button><button aria-pressed="false">Desfiladeiro do santuário</button><button aria-pressed="false">Entrada do Santuário de Gelo</button><button aria-pressed="false">Bifurcação da costa</button><button aria-pressed="false">Iglu de Frigimon</button><button aria-pressed="false">Trilha de Garurumon</button><button aria-pressed="false">Passagem dos icebergs</button><button aria-pressed="false">Bancos de gelo</button><button aria-pressed="false">Feira de Mojyamon</button><button aria-pressed="false">Enseada de Penguinmon</button><button aria-pressed="false">Casa de Frigimon</button><button aria-pressed="false">Átrio de Angemon</button><button aria-pressed="false">Corredor dos circuitos</button><button aria-pressed="false">Pista de gelo</button><button aria-pressed="false">Ponte do abismo</button><button aria-pressed="false">Salão dos quatro portais</button><button aria-pressed="false">Câmara da bênção</button><button aria-pressed="false">Galeria dos espelhos</button><button aria-pressed="false">Arena de cristal</button><button aria-pressed="false">Cais dos besouros</button><button aria-pressed="false">Coliseu dos insetos</button><button aria-pressed="false">Academia de Kabuterimon</button><button aria-pressed="false">Academia de Kuwagamon</button><button aria-pressed="false">Passarela da Sucata</button><button aria-pressed="false">Pátio da Sucata</button><button aria-pressed="false">Palco dos Gekomon</button><button aria-pressed="false">Salão de ShogunGekomon</button><button aria-pressed="false">Praça do arco-íris</button><button aria-pressed="false">Casa dos brinquedos</button><button aria-pressed="false">Planetário dos brinquedos</button><button aria-pressed="false">Sala do relógio</button><button aria-pressed="false">Salão das três portas</button><button aria-pressed="false">Sala do biplano</button><button aria-pressed="false">Sala das estrelas</button><button aria-pressed="false">Oficina das surpresas</button><button aria-pressed="false">Loja de Monochromon</button><button aria-pressed="false">Trilha dos lampiões</button><button aria-pressed="false">Árvore dos sinos</button><button aria-pressed="false">Clareira das estátuas</button><button aria-pressed="false">Caminho da Névoa</button><button aria-pressed="false">Clareira de Cherrymon</button><button aria-pressed="false">Mirante de Gabumon</button><button aria-pressed="false">Trilha da Terra Gelada</button><button aria-pressed="false">Entrada do Pântano</button><button aria-pressed="false">Bifurcação do Pântano</button><button aria-pressed="false">Central elétrica</button><button aria-pressed="false">Saguão da mansão</button><button aria-pressed="false">Mezanino da mansão</button><button aria-pressed="false">Despensa da mansão</button><button aria-pressed="false">Salão de banquetes</button><button aria-pressed="false">Cozinha da mansão</button><button aria-pressed="false">Antecâmara do banheiro</button><button aria-pressed="false">Oficina do porão</button><button aria-pressed="false">Sala da lareira</button><button aria-pressed="false">Depósito do elevador</button><button aria-pressed="false">Dormitório do conde</button><button aria-pressed="false">Escritório da mansão</button><button aria-pressed="false">Biblioteca do alçapão</button><button aria-pressed="false">Sala da estátua</button><button aria-pressed="false">Sala de jantar</button><button aria-pressed="false">Cripta de Myotismon</button><button aria-pressed="false">Prisão do laboratório</button><button aria-pressed="false">Corredor do laboratório</button><button aria-pressed="false">Laboratório de SkullGreymon</button><button aria-pressed="false">Portal de entrada</button><button aria-pressed="false">Anel de circuitos</button><button aria-pressed="false">Passarela inclinada</button><button aria-pressed="false">Terraço dos portais</button><button aria-pressed="false">Circuito em zigue-zague</button><button aria-pressed="false">Ponte suspensa</button><button aria-pressed="false">Passagem dos circuitos</button><button aria-pressed="false">Terraço superior</button><button aria-pressed="false">Ascensão ao cume</button><button aria-pressed="false">Encontro com Megadramon</button><button aria-pressed="false">Ponte dos circuitos</button><button aria-pressed="false">Galeria suspensa</button><button aria-pressed="false">Anel dos portais</button><button aria-pressed="false">Cruzamentos da torre</button><button aria-pressed="false">Labirinto suspenso</button><button aria-pressed="false">Câmara dos três portais</button><button aria-pressed="false">Circuito esquecido</button><button aria-pressed="false">Passarela do cume</button><button aria-pressed="false">Arena do cume</button><button aria-pressed="false">Quarto de recuperação</button><button aria-pressed="false">Banco de itens</button><button aria-pressed="false">Casa de Jijimon reformada</button><button aria-pressed="false">Expresso de Birdramon</button><button aria-pressed="false">Recepção da arena</button><button aria-pressed="false">Recepção da arena com bar</button><button aria-pressed="false">Entrada da arena</button><button aria-pressed="false">Vila 02 · Tanemon</button><button aria-pressed="false">Vila 03 · Palmon</button><button aria-pressed="false">Vila 04 · Vegiemon</button><button aria-pressed="false">Vila 05 · Tanemon e Expresso</button><button aria-pressed="false">Vila 06 · Palmon e Expresso</button><button aria-pressed="false">Vila 07 · Vegiemon e Expresso</button><button aria-pressed="false">Vila 08 · Tanemon e casa reformada</button><button aria-pressed="false">Vila 09 · Palmon e casa reformada</button><button aria-pressed="false">Vila 10 · Vegiemon e casa reformada</button><button aria-pressed="false">Vila 11 · Tanemon, Expresso e casa reformada</button><button aria-pressed="false">Vila 12 · Palmon, Expresso e casa reformada</button><button aria-pressed="false">Vila 13 · Vegiemon, Expresso e casa reformada</button><button aria-pressed="false">Praça 02 · banca</button><button aria-pressed="false">Praça 03 · banca e restaurante</button><button aria-pressed="false">Praça 04 · banca, restaurante e clínica</button><button aria-pressed="false">Praça 05 · banca, restaurante, clínica e arena</button><button aria-pressed="false">Praça 06 · banca, restaurante e arena</button><button aria-pressed="false">Praça 07 · banca e clínica</button><button aria-pressed="false">Praça 08 · banca, clínica e arena</button><button aria-pressed="false">Praça 09 · banca e arena</button><button aria-pressed="false">Praça 10 · loja</button><button aria-pressed="false">Praça 11 · loja e restaurante</button><button aria-pressed="false">Praça 12 · loja, restaurante e clínica</button><button aria-pressed="false">Praça 13 · loja, restaurante, clínica e arena</button><button aria-pressed="false">Praça 14 · loja, restaurante e arena</button><button aria-pressed="false">Praça 15 · loja e clínica</button><button aria-pressed="false">Praça 16 · loja, clínica e arena</button><button aria-pressed="false">Praça 17 · loja e arena</button><button aria-pressed="false">Praça 18 · restaurante</button><button aria-pressed="false">Praça 19 · restaurante e clínica</button><button aria-pressed="false">Praça 20 · restaurante, clínica e arena</button><button aria-pressed="false">Praça 21 · restaurante e arena</button><button aria-pressed="false">Praça 22 · clínica</button><button aria-pressed="false">Praça 23 · clínica e arena</button><button aria-pressed="false">Praça 24 · arena</button><button aria-pressed="false">Restaurante da cidade</button><button aria-pressed="false">Restaurante com Giromon</button><button aria-pressed="false">Pista de gelo da arena</button><button aria-pressed="false">Despedida na cidade</button><button aria-pressed="false">Despedida na vila</button><button aria-pressed="false">Entrada na Árvore dos sinos</button><button aria-pressed="false">Entrada na Clareira</button></nav>
+<p id="legenda" aria-live="polite">Arraste a divisão para comparar o menu do parceiro nas duas versões para PC.</p>
+<div id="quadro">
+<img src="testes/classico-menu.png" id="depois" alt="Menu clássico na versão atual de PC">
+<img src="testes/menu.png" id="antes" alt="Menu na versão anterior de PC">
+<span id="esquerda">PC anterior</span><span id="direita">PC atual</span><i id="divisor"></i>
+<input id="corte" type="range" min="0" max="100" value="43" aria-label="Porcentagem visível da versão anterior">
+</div>
+<div class="links"><a id="a" href="testes/menu.png">Abrir versão anterior</a><a id="jogo" hidden>Ver dentro do jogo</a><a id="atalhoMapa" hidden>Link deste mapa</a><a id="b" href="testes/classico-menu.png">Abrir versão atual</a></div>
+<section id="menus">
+<small>INTERFACE</small>
+<h2>Menus do PS1 e do PC</h2>
+<div class="filtros"><label for="par">Tela</label><select id="par">
+<option value="comandos/menu">Ícones do menu</option>
+<option value="combate/luta">Combate</option>
+<option value="resultado/ganhos">Ganhos da batalha</option>
+<option value="parceiro/status">Perfil do parceiro</option>
+<option value="tecnicas/tecnicas">Técnicas</option>
+<option value="mochila/itens">Mochila</option>
+<option value="jogador/jogador">Treinador</option>
+<option value="evolucao/evolucao">Histórico de evolução</option>
+<option value="dialogo/centarumon">Diálogo</option>
+</select></div>
+<p>Compare a disposição dos ícones, dos textos e das barras. As capturas mostram partidas diferentes e conservam as proporções de cada versão.</p>
+<div class="dupla">
+<a id="originalMenu" href="testes/comandos-ps1.png">PS1 · 4∶3<img id="imgPs" src="testes/comandos-ps1.png" alt="Ícones do menu no PS1"></a>
+<a id="atualMenu" href="testes/classico-menu.png">PC · 16∶9<img id="imgPc" src="testes/classico-menu.png" alt="Ícones do menu no PC"></a>
+</div></section>
+<h2>Durante a partida</h2>
+<p>Capturas do executável de Windows. Selecione uma imagem para ampliá-la.</p>
+<section class="fotos" id="fotos"></section>
+<section id="campanha">
+<small>CAMPANHA</small>
+<h2>Recrutamentos da cidade</h2>
+<h3 id="nMarcos"></h3>
+<progress id="pMarcos" aria-label="Marcos com roteiro no PC"></progress>
+<p id="faltamMarcos"></p>
+<p>Esta lista acompanha a conversão dos eventos do disco. Seu save fica separado. Os testes cobrem trechos da campanha e a porcentagem vale apenas para os recrutamentos. MetalGreymon, Airdramon e Devimon dividem um marco.</p>
+<div class="filtros">
+<select id="estadoMarco" aria-label="Filtrar recrutamentos"><option value="pendente">O que falta</option><option value="pronto">Já no PC</option><option value="">Todos os marcos</option></select>
+<input type="search" id="buscarMarco" placeholder="Nome do Digimon ou código do mapa" aria-label="Buscar recrutamento">
+<span id="qtMarcos" role="status"></span>
+</div>
+<div id="marcos"></div>
+<div class="links"><a href="testes/recrutamentos.tsv" download>Baixar a lista completa</a><a href="testes/classico.txt">Trechos testados</a><a href="#progresso">Ver mapas por região ↓</a></div>
+</section>
+<section id="progresso">
+<small>ATLAS DA ILHA</small>
+<h2>Modelagem dos cenários</h2>
+<div id="resumo">
+<h3 id="andamento">242 de 242 áreas usam malha própria ou compartilhada · 100,0%</h3>
+<progress id="percentual" aria-label="Áreas que usam malha própria ou compartilhada" value="242" max="242"></progress>
+<div id="numeros">
+<span><strong id="proprias">205</strong> com malha própria</span>
+<span><strong id="compartilhadas">37</strong> com malha compartilhada</span>
+<span class="pendente"><strong id="terrenos">0</strong> <a href="#pendentes">terrenos automáticos</a></span>
+<span class="pendente" id="relevos" hidden><strong id="relevo">0</strong> só com relevo</span>
+</div>
+<p id="totais">Todas as áreas já usam malhas 3D. A revisão visual e os testes de campanha continuam.</p>
+</div>
+<p>As 12 variantes da <a href="#mapa-TWNA13">vila</a> combinam três etapas da horta, a casa de Jijimon e o Expresso de Birdramon. As 23 variantes da <a href="#mapa-TWNB05">praça</a> combinam as construções conforme as portas e os balcões do disco. A abertura e a despedida usam a malha da Cidade Arquivo. As barras medem a cobertura dos mapas. Os eventos, personagens e animações têm acompanhamento separado.</p>
+<div class="filtros" id="pendentes">
+<input type="search" id="busca" placeholder="Buscar nome ou código do mapa" aria-label="Buscar nome ou código">
+<select id="visual" aria-label="Tipo de cenário"><option value="">Todos os cenários</option><option value="terreno">Terreno automático</option><option value="própria">Malha própria</option><option value="compartilhada">Malha compartilhada</option><option id="opcaoRelevo" value="relevo" hidden>Só com relevo</option></select>
+<select id="rede" aria-label="Ligação com a cidade"><option value="">Todos os acessos</option><option value="sim">Ligado à cidade</option><option value="não">Fora da rede da cidade</option></select>
+</div>
+<div id="filtroInfo" role="status"></div><div id="regioes"></div>
+<div class="links"><a href="testes/cenarios.tsv" download>Baixar lista de áreas</a><a href="testes/progresso.txt">Relatório da verificação</a><a href="#">Voltar às comparações ↑</a></div>
+</section></main>
+<script>
+const id=n=>document.getElementById(n);
+function mudarMenu(){
+ const seletor=id('par');
+ const [ps,pc]=seletor.value.split('/');
+ const nome=seletor.selectedOptions[0].textContent;
+ id('imgPs').src=id('originalMenu').href='testes/'+ps+'-ps1.png';
+ id('imgPc').src=id('atualMenu').href='testes/classico-'+pc+'.png';
+ id('imgPs').alt=nome+' no PS1';
+ id('imgPc').alt=nome+' no PC';
+}
+id('par').addEventListener('change',mudarMenu);
+window.addEventListener('pageshow',mudarMenu);
+const cenas=[
+ ['classico-menu',null,16/9,'o menu do parceiro nas duas versões para PC','menu'],
+ ['classico-luta',null,16/9,'a posição dos comandos, as barras de energia e a arena','combate-ilha'],
+ ['classico-simultaneo',null,16/9,'um ataque por vez na versão anterior e dois disparos no teste controlado atual. As capturas mostram momentos diferentes','pc-anterior-simultaneo','interface-duelo'],
+ ['classico-luta',null,16/9,'a distância entre os dois Agumon na primeira batalha','pc-anterior-luta','interface-combate'],
+ ['classico-area',null,16/9,'a posição dos inimigos e a propagação do Red Inferno no gelo','pc-anterior-area','interface-grupo'],
+ ['classico-merito',null,16/9,'o balcão de ShogunGekomon e o saldo de mérito','pc-anterior-merito','interface-merito'],
+ ['classico-vara-incrivel',null,16/9,'a seleção da Vara incrível antes e depois da atualização dos ícones','pc-anterior-vara-incrivel','interface-premios'],
+ ['passeio-FACT01',null,16/9,'o piso, os caminhos e o relevo da fábrica nas duas versões para PC','fabrica-antes','FACT01-inicial'],
+ ['selva','passeio-TROP01',1024/384,'a praia, o mangue e a ponte'],
+ ['selva2','passeio-TROP02',768/640,'a cabine e o grupo central de palmeiras'],
+ ['neve','passeio-FRZL01',768/640,'as árvores e os caminhos entre as rochas'],
+ ['neve2','passeio-FRZL02',640/768,'a estrada de gelo e os equipamentos cobertos de neve'],
+ ['academia','treinar-4',640/768,'a pedra gigante, a cachoeira e os postos de treino'],
+ ['passeio-TROP03',null,16/9,'o caminho até o broto de Vegiemon','TROP03-antes'],
+ ['passeio-TROP04',null,16/9,'a vegetação perto de Betamon','TROP04-antes'],
+ ['passeio-TROP06',null,16/9,'as paredes de folhagem e as passagens da Floresta Amida','TROP06-antes'],
+ ['passeio-ROOM04',null,16/9,'os leitos, o armário de remédios e os aparelhos da clínica','ROOM04-antes'],
+ ['passeio-TROP00',null,16/9,'a ponte e a máquina de vendas da entrada','TROP00-antes'],
+ ['passeio-TROP05',null,16/9,'a trilha e a placa que antecede a floresta','TROP05-antes'],
+ ['passeio-MIHA05',null,16/9,'os arbustos, os frutos e as paredes rochosas de MIHA05','MIHA05-antes'],
+ ['passeio-TUNN04',null,16/9,'o alojamento dos escavadores','TUNN04-antes'],
+ ['passeio-TUNN05',null,16/9,'as margens do lago e o local da escavação','TUNN05-antes'],
+ ['passeio-TUNN06',null,16/9,'o túnel após a remoção da rocha','TUNN06-antes'],
+ ['passeio-TUNN07',null,16/9,'as margens do rio de lava','TUNN07-antes'],
+ ['passeio-TUNN08',null,16/9,'a câmara de Meramon','TUNN08-antes'],
+ ['passeio-TUNN09',null,16/9,'a saída para o Monte Panorama','TUNN09-antes'],
+ ['passeio-ROOM14',null,16/9,'o balcão de Drimogemon','ROOM14-antes'],
+ ['passeio-TUNN01',null,16/9,'a área de despejo de terra','TUNN01-antes'],
+ ['passeio-TUNN02',null,16/9,'o cruzamento da mina','TUNN02-antes'],
+ ['passeio-TUNN10',null,16/9,'a passagem sob a rocha','TUNN10-antes'],
+ ['passeio-TUNN07_2',null,16/9,'a trilha acima do rio solidificado','TUNN07_2-antes'],
+ ['passeio-TUNN07_3',null,16/9,'o leito do rio de lava','TUNN07_3-antes'],
+ ['passeio-TUNN08_2',null,16/9,'a plataforma da câmara resfriada','TUNN08_2-antes'],
+ ['passeio-TUNN08_3',null,16/9,'o piso inferior da câmara resfriada','TUNN08_3-antes'],
+ ['passeio-TUNN03',null,16/9,'a frente de escavação','TUNN03-antes'],
+ ['passeio-TUNN03_2',null,16/9,'a galeria sul após a abertura','TUNN03_2-antes'],
+ ['classico-colecao',null,16/9,'o álbum do jogador antes e depois de receber as cartas','album-antes'],
+ ['passeio-ROOM06',null,16/9,'a loja de itens','ROOM06-antes'],
+ ['passeio-ROOM07',null,16/9,'a loja no segundo andar','ROOM07-antes'],
+ ['passeio-GIAS05',null,16/9,'as máquinas da savana','GIAS05-antes'],
+ ['passeio-GIAS06A',null,16/9,'a clareira fora da época da feira','GIAS06A-antes'],
+ ['passeio-GIAS06B',null,16/9,'a feira de cartas da savana','GIAS06B-antes'],
+ ['passeio-GIAS01',null,16/9,'o caminho da feira','GIAS01-antes'],
+ ['passeio-FACT01',null,16/9,'Porto da Cidade Fatorial','FACT01-antes'],
+ ['passeio-FACT02',null,16/9,'Rua das tubulações','FACT02-antes'],
+ ['passeio-FACT03',null,16/9,'Centro da Cidade Fatorial','FACT03-antes'],
+ ['passeio-FACT04',null,16/9,'Posto de Guardromon','FACT04-antes'],
+ ['passeio-FACT05',null,16/9,'Portão da Savana','FACT05-antes'],
+ ['passeio-FACT06',null,16/9,'Sala de Andromon','FACT06-antes'],
+ ['passeio-FACT07',null,16/9,'Ala das máquinas','FACT07-antes'],
+ ['passeio-FACT08A',null,16/9,'Central restaurada','FACT08A-antes'],
+ ['passeio-FACT08B',null,16/9,'Central danificada','FACT08B-antes'],
+ ['passeio-FACT09',null,16/9,'Pátio industrial','FACT09-antes'],
+ ['passeio-FACT10',null,16/9,'Oficina de Guardromon','FACT10-antes'],
+ ['passeio-FACT11A',null,16/9,'Esgoto superior','FACT11A-antes'],
+ ['passeio-FACT11B',null,16/9,'Esgoto inferior','FACT11B-antes'],
+ ['passeio-GCAN01',null,16/9,'Ponte invisível','GCAN01-antes'],
+ ['passeio-GCAN02',null,16/9,'Elevador da fortaleza','GCAN02-antes'],
+ ['passeio-GCAN03',null,16/9,'Elevador do cânion','GCAN03-antes'],
+ ['passeio-GCAN04',null,16/9,'Platô de Shellmon','GCAN04-antes'],
+ ['passeio-GCAN04_2',null,16/9,'Lago de Shellmon','GCAN04_2-antes'],
+ ['passeio-GCAN05',null,16/9,'Guarita de Agumon','GCAN05-antes'],
+ ['passeio-GCAN06',null,16/9,'Fundo do cânion','GCAN06-antes'],
+ ['passeio-GCAN07',null,16/9,'Queda do penhasco','GCAN07-antes'],
+ ['passeio-GCAN08_1',null,16/9,'Estrada dos bandidos','GCAN08_1-antes'],
+ ['passeio-GCAN08_2',null,16/9,'Estrada após a queda','GCAN08_2-antes'],
+ ['passeio-GCAN09',null,16/9,'Passagem do cânion','GCAN09-antes'],
+ ['passeio-GCAN10',null,16/9,'Ninho de Birdramon','GCAN10-antes'],
+ ['passeio-OGRE00',null,16/9,'Entrada da fortaleza','OGRE00-antes'],
+ ['passeio-OGRE01',null,16/9,'Corredor dos guardas','OGRE01-antes'],
+ ['passeio-OGRE02',null,16/9,'Salão de Agumon','OGRE02-antes'],
+ ['passeio-OGRE03',null,16/9,'Refúgio de Ogremon','OGRE03-antes'],
+ ['passeio-OGRE04',null,16/9,'Tesouro da fortaleza','OGRE04-antes'],
+ ['passeio-OGRE10',null,16/9,'Caverna da Praia','OGRE10-antes'],
+ ['passeio-OGRE11',null,16/9,'Nova fortaleza','OGRE11-antes'],
+ ['passeio-FRZL16',null,16/9,'Enseada de Whamon','FRZL16-antes'],
+ ['passeio-FRZL17',null,16/9,'Pista de curling','FRZL17-antes'],
+ ['passeio-MAYO04A',null,16/9,'Árvore de Etemon','MAYO04A-antes'],
+ ['passeio-MAYO04B',null,16/9,'Base da árvore oca','MAYO04B-antes'],
+ ['passeio-MAYO05',null,16/9,'Praia de Coelamon','MAYO05-antes'],
+ ['passeio-MAYO06',null,16/9,'Ponta de pesca do lago','MAYO06-antes'],
+ ['passeio-MAYO11',null,16/9,'Terraço do Túnel da Broca','MAYO11-antes'],
+ ['passeio-MAYO10',null,16/9,'Praia de pesca','MAYO10-antes'],
+ ['passeio-MAYO08A',null,16/9,'Ponte da floresta','MAYO08A-antes'],
+ ['passeio-MAYO08B',null,16/9,'Ponte quebrada','MAYO08B-antes'],
+ ['passeio-DGHA01',null,16/9,'Caminho de Overdell','DGHA01-antes'],
+ ['passeio-DGHA02',null,16/9,'Cemitério de Overdell','DGHA02-antes'],
+ ['passeio-GIAS00',null,16/9,'Estrada do litoral','GIAS00-antes'],
+ ['passeio-GIAS02',null,16/9,'Portão da Cidade Fatorial','GIAS02-antes'],
+ ['passeio-GIAS03',null,16/9,'Fundos da fábrica','GIAS03-antes'],
+ ['passeio-GIAS04',null,16/9,'Clareira de Biyomon','GIAS04-antes'],
+ ['passeio-GIAS07',null,16/9,'Resgate de Patamon','GIAS07-antes'],
+ ['passeio-GIAS08',null,16/9,'Encruzilhada da savana','GIAS08-antes'],
+ ['passeio-GIAS09',null,16/9,'Treino de Leomon','GIAS09-antes'],
+ ['passeio-LEOM01',null,16/9,'Santuário de Leomon','LEOM01-antes'],
+ ['passeio-LEOM02',null,16/9,'Galeria dos cristais','LEOM02-antes'],
+ ['passeio-KODA00',null,16/9,'Entrada do Bosque Antigo','KODA00-antes'],
+ ['passeio-KODA01',null,16/9,'Pântano dos dinossauros','KODA01-antes'],
+ ['passeio-KODA02',null,16/9,'Margem de Brachiomon','KODA02-antes'],
+ ['passeio-KODA03',null,16/9,'Passagem de Tyrannomon','KODA03-antes'],
+ ['passeio-KODA04',null,16/9,'Ravina das engrenagens','KODA04-antes'],
+ ['passeio-KODA05',null,16/9,'Túnel de ossos','KODA05-antes'],
+ ['passeio-KODA06',null,16/9,'Espinha fossilizada','KODA06-antes'],
+ ['passeio-KODA07',null,16/9,'Refúgio do meteoro','KODA07-antes'],
+ ['passeio-KODA08',null,16/9,'Portal do crânio','KODA08-antes'],
+ ['passeio-MIHA00',null,16/9,'Trilha do Monte Panorama','MIHA00-antes'],
+ ['passeio-MIHA01',null,16/9,'Placa da savana','MIHA01-antes'],
+ ['passeio-MIHA02',null,16/9,'Caminho dos penhascos','MIHA02-antes'],
+ ['passeio-MIHA03',null,16/9,'Clareira de esporos','MIHA03-antes'],
+ ['passeio-MIHA04A',null,16/9,'Penhasco fechado','MIHA04A-antes'],
+ ['passeio-MIHA04B',null,16/9,'Passagem de Drimogemon','MIHA04B-antes'],
+ ['passeio-MIHA06',null,16/9,'Círculos misteriosos','MIHA06-antes'],
+ ['passeio-FRZL03',null,16/9,'Cruzamento da Terra Gelada','FRZL03-antes'],
+ ['passeio-FRZL04',null,16/9,'Desfiladeiro do santuário','FRZL04-antes'],
+ ['passeio-FRZL05',null,16/9,'Entrada do Santuário de Gelo','FRZL05-antes'],
+ ['passeio-FRZL06',null,16/9,'Bifurcação da costa','FRZL06-antes'],
+ ['passeio-FRZL07',null,16/9,'Iglu de Frigimon','FRZL07-antes'],
+ ['passeio-FRZL08',null,16/9,'Trilha de Garurumon','FRZL08-antes'],
+ ['passeio-FRZL12',null,16/9,'Passagem dos icebergs','FRZL12-antes'],
+ ['passeio-FRZL13',null,16/9,'Bancos de gelo','FRZL13-antes'],
+ ['passeio-FRZL14',null,16/9,'Feira de Mojyamon','FRZL14-antes'],
+ ['passeio-FRZL15',null,16/9,'Enseada de Penguinmon','FRZL15-antes'],
+ ['passeio-FRZL18',null,16/9,'Casa de Frigimon','FRZL18-antes'],
+ ['passeio-ICSA01',null,16/9,'Átrio de Angemon','ICSA01-antes'],
+ ['passeio-ICSA02',null,16/9,'Corredor dos circuitos','ICSA02-antes'],
+ ['passeio-ICSA03',null,16/9,'Pista de gelo','ICSA03-antes'],
+ ['passeio-ICSA04',null,16/9,'Ponte do abismo','ICSA04-antes'],
+ ['passeio-ICSA05',null,16/9,'Salão dos quatro portais','ICSA05-antes'],
+ ['passeio-ICSA06',null,16/9,'Câmara da bênção','ICSA06-antes'],
+ ['passeio-ICSA07',null,16/9,'Galeria dos espelhos','ICSA07-antes'],
+ ['passeio-ICSA08',null,16/9,'Arena de cristal','ICSA08-antes'],
+ ['passeio-BETL01',null,16/9,'Cais dos besouros','BETL01-antes'],
+ ['passeio-BETL02',null,16/9,'Coliseu dos insetos','BETL02-antes'],
+ ['passeio-BETL03',null,16/9,'Academia de Kabuterimon','BETL03-antes'],
+ ['passeio-BETL04',null,16/9,'Academia de Kuwagamon','BETL04-antes'],
+ ['passeio-GOMI01',null,16/9,'Passarela da Sucata','GOMI01-antes'],
+ ['passeio-GOMI02',null,16/9,'Pátio da Sucata','GOMI02-antes'],
+ ['passeio-GKYO01',null,16/9,'Palco dos Gekomon','GKYO01-antes'],
+ ['passeio-GKYO02',null,16/9,'Salão de ShogunGekomon','GKYO02-antes'],
+ ['passeio-OMOC01',null,16/9,'Praça do arco-íris','OMOC01-antes'],
+ ['passeio-OMOC02',null,16/9,'Casa dos brinquedos','OMOC02-antes'],
+ ['passeio-OMOC03',null,16/9,'Planetário dos brinquedos','OMOC03-antes'],
+ ['passeio-OMOC04',null,16/9,'Sala do relógio','OMOC04-antes'],
+ ['passeio-OMOC05',null,16/9,'Salão das três portas','OMOC05-antes'],
+ ['passeio-OMOC06',null,16/9,'Sala do biplano','OMOC06-antes'],
+ ['passeio-OMOC07',null,16/9,'Sala das estrelas','OMOC07-antes'],
+ ['passeio-OMOC08',null,16/9,'Oficina das surpresas','OMOC08-antes'],
+ ['passeio-GCAN11',null,16/9,'Loja de Monochromon','GCAN11-antes'],
+ ['passeio-MIST01',null,16/9,'Trilha dos lampiões','MIST01-antes'],
+ ['passeio-MIST02',null,16/9,'Árvore dos sinos','MIST02-antes'],
+ ['passeio-MIST03',null,16/9,'Clareira das estátuas','MIST03-antes'],
+ ['passeio-MIST04',null,16/9,'Caminho da Névoa','MIST04-antes'],
+ ['passeio-MIST05',null,16/9,'Clareira de Cherrymon','MIST05-antes'],
+ ['passeio-MIST06',null,16/9,'Mirante de Gabumon','MIST06-antes'],
+ ['passeio-MIST07',null,16/9,'Trilha da Terra Gelada','MIST07-antes'],
+ ['passeio-STIC01',null,16/9,'Entrada do Pântano','STIC01-antes'],
+ ['passeio-STIC02',null,16/9,'Bifurcação do Pântano','STIC02-antes'],
+ ['passeio-YAKA02',null,16/9,'Central elétrica','YAKA02-antes'],
+ ['passeio-YAKA11A',null,16/9,'Saguão da mansão','YAKA11A-antes'],
+ ['passeio-YAKA11B',null,16/9,'Mezanino da mansão','YAKA11B-antes'],
+ ['passeio-YAKA12',null,16/9,'Despensa da mansão','YAKA12-antes'],
+ ['passeio-YAKA13',null,16/9,'Salão de banquetes','YAKA13-antes'],
+ ['passeio-YAKA14',null,16/9,'Cozinha da mansão','YAKA14-antes'],
+ ['passeio-YAKA15',null,16/9,'Antecâmara do banheiro','YAKA15-antes'],
+ ['passeio-YAKA16',null,16/9,'Oficina do porão','YAKA16-antes'],
+ ['passeio-YAKA17',null,16/9,'Sala da lareira','YAKA17-antes'],
+ ['passeio-YAKA18',null,16/9,'Depósito do elevador','YAKA18-antes'],
+ ['passeio-YAKA22',null,16/9,'Dormitório do conde','YAKA22-antes'],
+ ['passeio-YAKA23',null,16/9,'Escritório da mansão','YAKA23-antes'],
+ ['passeio-YAKA24',null,16/9,'Biblioteca do alçapão','YAKA24-antes'],
+ ['passeio-YAKA25',null,16/9,'Sala da estátua','YAKA25-antes'],
+ ['passeio-YAKA26',null,16/9,'Sala de jantar','YAKA26-antes'],
+ ['passeio-CHKA01',null,16/9,'Cripta de Myotismon','CHKA01-antes'],
+ ['passeio-SAIB01',null,16/9,'Prisão do laboratório','SAIB01-antes'],
+ ['passeio-SAIB02',null,16/9,'Corredor do laboratório','SAIB02-antes'],
+ ['passeio-SAIB03',null,16/9,'Laboratório de SkullGreymon','SAIB03-antes'],
+ ['passeio-MGEN01',null,16/9,'Portal de entrada','MGEN01-antes'],
+ ['passeio-MGEN02',null,16/9,'Anel de circuitos','MGEN02-antes'],
+ ['passeio-MGEN03',null,16/9,'Passarela inclinada','MGEN03-antes'],
+ ['passeio-MGEN04',null,16/9,'Terraço dos portais','MGEN04-antes'],
+ ['passeio-MGEN05',null,16/9,'Circuito em zigue-zague','MGEN05-antes'],
+ ['passeio-MGEN06',null,16/9,'Ponte suspensa','MGEN06-antes'],
+ ['passeio-MGEN07',null,16/9,'Passagem dos circuitos','MGEN07-antes'],
+ ['passeio-MGEN08',null,16/9,'Terraço superior','MGEN08-antes'],
+ ['passeio-MGEN09',null,16/9,'Ascensão ao cume','MGEN09-antes'],
+ ['passeio-MGEN10',null,16/9,'Encontro com Megadramon','MGEN10-antes'],
+ ['passeio-MGEN11',null,16/9,'Ponte dos circuitos','MGEN11-antes'],
+ ['passeio-MGEN12',null,16/9,'Galeria suspensa','MGEN12-antes'],
+ ['passeio-MGEN13',null,16/9,'Anel dos portais','MGEN13-antes'],
+ ['passeio-MGEN14',null,16/9,'Cruzamentos da torre','MGEN14-antes'],
+ ['passeio-MGEN15',null,16/9,'Labirinto suspenso','MGEN15-antes'],
+ ['passeio-MGEN16',null,16/9,'Câmara dos três portais','MGEN16-antes'],
+ ['passeio-MGEN17',null,16/9,'Circuito esquecido','MGEN17-antes'],
+ ['passeio-MGEN98',null,16/9,'Passarela do cume','MGEN98-antes'],
+ ['passeio-MGEN99',null,16/9,'Arena do cume','MGEN99-antes'],
+ ['passeio-ROOM11',null,16/9,'Quarto de recuperação','ROOM11-antes'],
+ ['passeio-ROOM02',null,16/9,'Banco de itens','ROOM02-antes'],
+ ['passeio-ROOM10',null,16/9,'Casa de Jijimon reformada','ROOM10-antes'],
+ ['passeio-ROOM12',null,16/9,'Expresso de Birdramon','ROOM12-antes'],
+ ['passeio-ROOM13',null,16/9,'Recepção da arena','ROOM13-antes'],
+ ['passeio-ROOM19',null,16/9,'Recepção da arena com bar','ROOM19-antes'],
+ ['classico-curling-entrada','passeio-TWNB01',16/9,'a entrada da arena após o recrutamento de Greymon','TWNB01-antes-arena'],
+ ['passeio-TWNA02',null,6/5,'a vila com Tanemon','TWNA02-antes'],
+ ['passeio-TWNA03',null,6/5,'a vila com Palmon','TWNA03-antes'],
+ ['passeio-TWNA04',null,6/5,'a vila com Vegiemon','TWNA04-antes'],
+ ['passeio-TWNA05',null,6/5,'a vila com Tanemon e Expresso','TWNA05-antes'],
+ ['passeio-TWNA06',null,6/5,'a vila com Palmon e Expresso','TWNA06-antes'],
+ ['passeio-TWNA07',null,6/5,'a vila com Vegiemon e Expresso','TWNA07-antes'],
+ ['passeio-TWNA08',null,6/5,'a vila com Tanemon e casa reformada','TWNA08-antes'],
+ ['passeio-TWNA09',null,6/5,'a vila com Palmon e casa reformada','TWNA09-antes'],
+ ['passeio-TWNA10',null,6/5,'a vila com Vegiemon e casa reformada','TWNA10-antes'],
+ ['passeio-TWNA11',null,6/5,'a vila com Tanemon, Expresso e casa reformada','TWNA11-antes'],
+ ['passeio-TWNA12',null,6/5,'a vila com Palmon, Expresso e casa reformada','TWNA12-antes'],
+ ['passeio-TWNA13',null,6/5,'a vila com Vegiemon, Expresso e casa reformada','TWNA13-antes'],
+ ['passeio-TWNB02',null,6/5,'a praça com banca','TWNB02-antes'],
+ ['passeio-TWNB03',null,6/5,'a praça com banca e restaurante','TWNB03-antes'],
+ ['passeio-TWNB04',null,6/5,'a praça com banca, restaurante e clínica','TWNB04-antes'],
+ ['passeio-TWNB05',null,6/5,'a praça com banca, restaurante, clínica e arena','TWNB05-antes'],
+ ['passeio-TWNB06',null,6/5,'a praça com banca, restaurante e arena','TWNB06-antes'],
+ ['passeio-TWNB07',null,6/5,'a praça com banca e clínica','TWNB07-antes'],
+ ['passeio-TWNB08',null,6/5,'a praça com banca, clínica e arena','TWNB08-antes'],
+ ['passeio-TWNB09',null,6/5,'a praça com banca e arena','TWNB09-antes'],
+ ['passeio-TWNB10',null,6/5,'a praça com loja','TWNB10-antes'],
+ ['passeio-TWNB11',null,6/5,'a praça com loja e restaurante','TWNB11-antes'],
+ ['passeio-TWNB12',null,6/5,'a praça com loja, restaurante e clínica','TWNB12-antes'],
+ ['passeio-TWNB13',null,6/5,'a praça com loja, restaurante, clínica e arena','TWNB13-antes'],
+ ['passeio-TWNB14',null,6/5,'a praça com loja, restaurante e arena','TWNB14-antes'],
+ ['passeio-TWNB15',null,6/5,'a praça com loja e clínica','TWNB15-antes'],
+ ['passeio-TWNB16',null,6/5,'a praça com loja, clínica e arena','TWNB16-antes'],
+ ['passeio-TWNB17',null,6/5,'a praça com loja e arena','TWNB17-antes'],
+ ['passeio-TWNB18',null,6/5,'a praça com restaurante','TWNB18-antes'],
+ ['passeio-TWNB19',null,6/5,'a praça com restaurante e clínica','TWNB19-antes'],
+ ['passeio-TWNB20',null,6/5,'a praça com restaurante, clínica e arena','TWNB20-antes'],
+ ['passeio-TWNB21',null,6/5,'a praça com restaurante e arena','TWNB21-antes'],
+ ['passeio-TWNB22',null,6/5,'a praça com clínica','TWNB22-antes'],
+ ['passeio-TWNB23',null,6/5,'a praça com clínica e arena','TWNB23-antes'],
+ ['passeio-TWNB24',null,6/5,'a praça com arena','TWNB24-antes'],
+ ['passeio-ROOM05A',null,16/9,'Restaurante da cidade','ROOM05A-antes'],
+ ['passeio-ROOM05B',null,16/9,'Restaurante com Giromon','ROOM05B-antes'],
+ ['passeio-ROOM20',null,16/9,'Pista de gelo da arena','ROOM20-antes'],
+ ['passeio-TEND02',null,16/9,'Despedida na cidade','TEND02-antes'],
+ ['passeio-TEND01',null,16/9,'Despedida na vila','TEND01-antes'],
+ ['passeio-MIST02',null,16/9,'Entrada na Árvore dos sinos','MIST02-entrada','MIST02-entrada'],
+ ['passeio-MIST03',null,16/9,'Entrada na Clareira','MIST03-entrada','MIST03-entrada']
+];
+const botoes=document.querySelectorAll('nav button');
+const limparBusca=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'').trim();
+function filtrarPares(){
+ const termo=limparBusca(id('pesquisarPar').value), grupo=id('grupoPares').value;
+ let primeiro=null,n=0,ativo=false;
+ botoes.forEach((b,i)=>{
+   const [arquivo,,,detalhe]=cenas[i];
+   const codigo=codigoMapa(cenas[i]);
+   const area=!grupo || (grupo==='neve'?/^(FRZL|ICSA)/.test(codigo):
+     grupo==='interface'?!codigo&&arquivo.startsWith('classico-'):codigo.startsWith(grupo));
+   b.hidden=!area||!limparBusca([b.textContent,codigo,detalhe].join(' ')).includes(termo);
+   if(b.hidden)return;
+   n++;
+   if(!primeiro&&!b.disabled)primeiro=b;
+   if(b.getAttribute('aria-pressed')==='true')ativo=true;
+ });
+ id('opcoesPares').scrollTop=0;
+ id('quantidadePares').textContent=n===0?'Nenhum resultado':n+' de '+botoes.length;
+ if(primeiro&&!ativo)primeiro.click();
+}
+id('pesquisarPar').addEventListener('input',filtrarPares);
+id('grupoPares').addEventListener('change',filtrarPares);
+window.addEventListener('pageshow',filtrarPares);
+function dividir(){id('quadro').style.setProperty('--x',id('corte').value+'%')}
+id('corte').addEventListener('input',dividir);
+botoes.forEach((botao,i)=>{
+ const [arquivo,captura,razao,detalhe,antigo]=cenas[i];
+ const anterior='testes/'+(antigo||arquivo+'-original')+'.png',atual='testes/'+arquivo+'.png';
+ if(antigo){
+   // Os pares de capturas são atualizados em etapas pelo verificador local.
+   for(const src of [anterior,atual]){
+     const img=new Image();
+     img.onerror=()=>{botao.disabled=true;botao.title='Falta uma das capturas para esta comparação.'};
+     img.src=src;
+   }
+ }
+ botao.addEventListener('click',()=>{
+ botoes.forEach(b=>b.setAttribute('aria-pressed',String(b===botao)));
+ id('legenda').textContent='Arraste a divisão para comparar '+detalhe+'.';
+ id('quadro').style.setProperty('--razao',razao);
+ id('antes').src=id('a').href=anterior;
+ id('depois').src=id('b').href=atual;
+ id('esquerda').textContent=antigo?'PC anterior':'Original';
+ id('direita').textContent=antigo?'PC atual':'PC';
+ id('a').textContent=antigo?'Abrir versão anterior':'Abrir original';
+ id('b').textContent=antigo?'Abrir versão atual':'Abrir versão de PC';
+ id('antes').alt=botao.textContent+(antigo?' na versão anterior de PC':' no disco original');
+ id('depois').alt=botao.textContent+(antigo?' na versão atual de PC':' em 3D');
+ id('corte').setAttribute('aria-label',antigo?'Porcentagem visível da versão anterior':'Porcentagem visível do cenário original');
+ id('jogo').hidden=!captura;
+ if(captura)id('jogo').href='testes/'+captura+'.png';
+ const codigo=atalhoMapa(cenas[i]);
+ id('atalhoMapa').hidden=!codigo;
+ id('atalhoMapa').textContent=codigo?.startsWith('interface-')?'Link desta tela':'Link deste mapa';
+ if(codigo)id('atalhoMapa').href='#mapa-'+codigo;
+ });
+});
+function codigoMapa([arquivo,captura]){
+ return [arquivo,captura].find(s=>s?.startsWith('passeio-'))?.slice(8)||'';
+}
+// Há uma segunda comparação da fábrica e das entradas na floresta.
+function atalhoMapa(cena){return cena[5]||codigoMapa(cena)}
+let filtrarPendentes;
+function abrirMapa(){
+ if(window.location?.hash==='#pendentes'){filtrarPendentes?.();return}
+ const codigo=window.location?.hash.match(/^#mapa-([a-zA-Z0-9_-]+)$/)?.[1];
+ if(!codigo)return;
+ const i=cenas.findIndex(c=>atalhoMapa(c)===codigo);
+ if(i<0||botoes[i].disabled)return;
+ const grupo=id('grupoPares');
+ grupo.value=Array.from(grupo.options||[]).find(o=>o.value&&codigo.startsWith(o.value))?.value||'';
+ id('pesquisarPar').value='';
+ filtrarPares();
+ botoes[i].click();
+ id('comparacoes').scrollIntoView?.({block:'start'});
+}
+window.addEventListener('hashchange',abrirMapa);
+abrirMapa();
+for(const [foto,titulo] of [['classico-titulo','Abertura'],['classico-principal','Menu inicial'],['classico-nome','Escolha de nomes'],['classico-jijimon','Chegada à Cidade Arquivo'],['classico-casa','Casa de Jijimon'],['classico-cidade','Relógio e humor'],['classico-chuva','Planta da chuva no dia 15'],['classico-broto','Broto na Selva Tropical'],['classico-vegiemon','Encontro com Vegiemon'],['classico-feira','Vegetais na horta'],['classico-amida','As três portas de Amida'],['classico-disparo','Disparo entre os corredores'],['classico-centarumon','Encontro com Centarumon'],['classico-clinica-praca','Clínica na praça'],['classico-consultorio','Interior da clínica'],['classico-clinica','Atendimento'],['classico-farmacia','Compra de remédios'],['classico-unimon','Encontro com Unimon'],['classico-asa','Tratamento da asa'],['classico-drimogemon-calor','Calor no alojamento'],['classico-drimogemon-duelo','Duelo com Drimogemon'],['classico-transporte','Trabalho no lago subterrâneo'],['classico-pagamento','Pagamento pelo transporte'],['classico-rocha','Rocha bloqueando a caverna'],['classico-rocha-livre','Passagem para o rio de lava'],['classico-meramon','Encontro com Meramon'],['classico-meramon-duelo','Duelo com Meramon'],['classico-atalho','Abertura do atalho'],['classico-goburimon','Goburimon durante o transporte'],['classico-loja-tesouros','Entrada da loja na vila'],['classico-planos-tesouros','Planos de caça ao tesouro'],['classico-premio-tesouros','Entrega do tesouro'],['classico-pantano-otamamon','O desafio de Otamamon'],['classico-pantano-duelo','Batalha no pântano'],['classico-pantano-audiencia','No salão de ShogunGekomon'],['classico-pantano-feitico','O feitiço do Shogun'],['classico-pantano-cartas','Cartas e pontos de mérito'],['classico-pantano-vila','A vila dos Gekomon'],['classico-pantano-nevoa','Floresta sob a névoa'],['classico-pantano-encanto','Com o feitiço do Shogun'],['classico-pantano-guardiao','A história de Cherrymon'],['classico-pantano-livre','Após a névoa se dissipar'],['classico-arena-greymon','Recepção de Greymon'],['classico-arena-agenda','Calendário da arena'],['classico-arena-ficha','Inscrição no Grau D'],['classico-arena-chave','Chaves da Cidade Arquivo'],['classico-arena-luta','Greymon na arena'],['classico-arena-final','Campeão do Grau D'],['classico-arena-premio','Disquete duplo e 2.000 Bits'],['classico-arena-recordes','Histórico e medalhas'],['classico-copa-balcao','Inscrição com Tentomon'],['classico-copa-regras','Regras da Copa dos Besouros'],['classico-copa-chave','Chaves do torneio'],['classico-copa-coliseu','HerculesKabuterimon contra Kuwagamon'],['classico-copa-luta','Prominence Beam no coliseu'],['classico-copa-final','Campeão da copa'],['classico-copa-premio','Pérola de besouro'],['classico-horta-tanemon','Carne de Tanemon'],['classico-horta-palmon','Carne gigante de Palmon'],['classico-horta-vegiemon','Filé de Vegiemon'],['classico-expresso-entrada','Embarque na vila'],['classico-expresso-balcao','Birdramon no balcão'],['classico-expresso-destinos','Seis destinos do Expresso'],['classico-banca-vendedores','Banca de Betamon e Coelamon'],['classico-banca-compra','Estoque dos vendedores'],['classico-restaurante-entrada','Entrada do restaurante'],['classico-restaurante-balcao','Meramon no balcão'],['classico-restaurante-pratos','Cardápio e efeitos dos pratos'],['classico-restaurante-refeicao','Refeição de Agumon'],['classico-restaurante-giromon','Salão com vitrola'],['classico-vitrola','Seleção de música com Giromon'],['classico-loja-praca','Fachada da loja de itens'],['classico-compras','Compras no térreo'],['classico-especiais','Loja de Mamemon'],['classico-carta','Resultado da máquina de cartas'],['classico-feira-cartas','Vitrine da feira'],['classico-colecao','Álbum de cartas'],['classico-demimeramon-carta','Venda da carta de Meramon'],['classico-numemon-doente','Névoa no esgoto'],['classico-guardas','Posto de Guardromon'],['classico-turno','Troca de turno'],['classico-andromon','Andromon no comando'],['classico-giromon','Pane na central'],['classico-giromon-duelo','Duelo com Giromon'],['classico-numemon-duelo','Duelo com Numemon'],['classico-andromon-dados','Leitura dos dados'],['classico-giromon-restaurado','A volta de Giromon'],['classico-yuramon-ponte','Rumor da ponte invisível'],['classico-ponte-invisivel','Primeira travessia'],['classico-ogremon-canion','Emboscada no cânion'],['classico-elevador-canion','Elevador do cânion'],['classico-birdramon-duelo','Birdramon'],['classico-ogremon-fortaleza','Batalha na fortaleza'],['classico-tesouro-ogro','Sala dos tesouros'],['classico-shellmon-alto','Pedido de socorro'],['classico-shellmon','Resgate de Shellmon'],['classico-whamon','Whamon na enseada'],['classico-submarino','Submarino de Ogremon'],['classico-ogremon-caverna','WaruSeadramon e o bando'],['classico-whamon-rotas','Viagens por mar'],['classico-whamon-porto','Porto industrial'],['classico-ogremon-tunel','Última batalha de Ogremon'],['classico-guarda-bosque','O guarda do Bosque Antigo'],['classico-tyrannomon-duelo','Duelo com Tyrannomon'],['classico-tempo-lento','Relógio em tempo lento'],['classico-brachiomon','Brachiomon explica o tempo'],['classico-tyrannomon-portao','Permissão de passagem'],['classico-tempo-acelerado','Relógio em tempo acelerado'],['classico-saberdramon-duelo','A pista de Saberdramon'],['classico-escolha-meteorito','Examinar o meteorito'],['classico-meteormon-duelo','Duelo com Meteormon'],['classico-tyrannomon-volta','O mestre de Tyrannomon'],['classico-mural','Mural na praça'],['classico-circulos-1','Primeiros círculos no Panorama'],['classico-jornal-2','Jornal de Shellmon · edição 2'],['classico-circulos-2','Segunda visita à clareira'],['classico-jornal-8','Jornal de Shellmon · edição 8'],['classico-circulos-3','Encontro com Vademon'],['classico-forca-branca','A barreira do santuário'],['classico-estatua','A estátua de Angemon'],['classico-gelo-treino-1','Treino com o bloco de gelo'],['classico-gelo-treino-2','Treino com estalactites'],['classico-quatro-portais','Salão dos quatro portais'],['classico-luz','Câmara da bênção'],['classico-angemon','O despertar de Angemon'],['classico-resgate-neve','Resgate na neve'],['classico-frigimon','Retorno ao iglu de Frigimon'],['classico-permutas-1','Trocas na enseada'],['classico-permutas-2','Trocas no iglu leste'],['classico-permutas-3','Trocas no iglu oeste'],['classico-mojyamon','Convite a Mojyamon'],['classico-penguinmon','O convite de Penguinmon'],['classico-curling-peixe','Um peixe pela revanche'],['classico-curling-mira','Mira e trajetória'],['classico-curling-forca','Força do lançamento'],['classico-curling-lance','Arremesso no gelo'],['classico-curling-perfeito','Partida perfeita'],['classico-curling-medalha','Medalha de curling'],['classico-curling-entrada','Acesso à arena'],['classico-curling-retorno','Volta à arena pela praça'],['classico-curling-arena','Revanche na cidade'],['classico-curling-premio','Prêmio da arena'],['classico-menu-pesca','Pescar no menu do lago'],['classico-cogumelo-feliz','Cogumelo feliz na floresta'],['classico-digicogumelo','Coleta de Digicogumelo'],['classico-vara-antiga','Vara antiga na sucata'],['classico-maquina-lago','Máquina de iscas da praia'],['classico-praia-pesca','Mira na praia'],['classico-escolha-isca','Escolha da isca'],['classico-lancamento','Força do lançamento'],['classico-fisgada','Hora de fisgar'],['classico-tensao','Tensão da linha'],['classico-anchova','Digianchova'],['classico-truta','Truta negra'],['classico-guardiao','O pedido a Seadramon'],['classico-flauta','Travessia do lago'],['classico-kabuterimon','Convite a Kabuterimon'],['classico-kuwagamon','Convite a Kuwagamon'],['classico-merito','Balcão de ShogunGekomon'],['classico-vara-incrivel','Troca pela Vara incrível'],['classico-porta-selada','A porta do relógio'],['classico-fantasia','A fantasia na poltrona'],['classico-monzaemon','A transformação de Numemon'],['classico-tinmon','O pedido de Tinmon'],['classico-armadilha','A armadilha da mansão'],['classico-duas-caixas','Caixa grande ou pequena'],['classico-warumonzaemon','Batalha com WaruMonzaemon'],['classico-hagurumon','A volta de Hagurumon'],['classico-fantasia-cidade','A fantasia de Monzaemon na cidade'],['classico-forca-negra','A barreira do cemitério'],['classico-chave-mansao','Chave da mansão'],['classico-cripta','Myotismon na cripta'],['classico-geladeira','O bilhete na geladeira'],['classico-bife','O bife no cemitério'],['classico-jantar','Jantar na mansão'],['classico-jornal-6','Jornal de Shellmon · 6'],['classico-devimon','Devimon no saguão'],['classico-tekkamon-inicio','Tekkamon'],['classico-tekkamon','Duelo com Tekkamon'],['classico-skullgreymon-inicio','SkullGreymon'],['classico-skullgreymon','Duelo com SkullGreymon'],['classico-resgate-myotismon','Resgate de Myotismon'],['classico-nanimon-113','Nanimon no santuário de Leomon'],['classico-chaveiro-20','Primeiro chaveiro'],['classico-nanimon-48','Nanimon na fortaleza'],['classico-nanimon-86','Nanimon no Bosque Antigo'],['classico-nanimon-220','Nanimon no esgoto'],['classico-nanimon-151','Nanimon na oficina'],['classico-chaveiro-30','Segundo chaveiro'],['classico-bolsa-30','Terceira página da mochila'],['classico-entrada-monte','Jijimon anuncia o Monte Infinito'],['classico-airdramon-encontro','Emboscada de Airdramon'],['classico-airdramon-inicio','Batalha na cidade'],['classico-recuperacao','Quarto de recuperação'],['classico-cachoeira-monte','A passagem atrás da cachoeira'],['classico-devimon-monte-encontro','Devimon na ponte'],['classico-devimon-monte-inicio','Batalha com Devimon'],['classico-escolha-megadramon','Seguir viagem ou lutar'],['classico-megadramon-inicio','Desafio de Megadramon'],['classico-metalgreymon-inicio','MetalGreymon no cume'],['classico-analogman','Analogman'],['classico-machinedramon-chamado','O último desafio'],['classico-machinedramon-inicio','Luta contra Machinedramon'],['classico-notebook','O plano de Analogman'],['classico-socorro','A chegada de Airdramon'],['classico-despedida','Adeus à Ilha Arquivo'],['classico-pos-jogo','De volta à cidade'],['classico-medalha-final','Medalha de conclusão'],['classico-digitamamon-chamado','Um ovo no cume'],['classico-digitamamon-inicio','Luta contra Digitamamon'],['classico-digitamamon-cidade','Recrutamento de Digitamamon'],['classico-agumon-banco','Agumon no banco'],['classico-copias-pedido','O pedido de Jijimon'],['classico-copias-labirinto','A passagem para a dimensão secreta'],['classico-copias-aparicao-104','A cópia no Santuário'],['classico-copias-aparicao-66','A cópia na cripta'],['classico-copias-aparicao-47','A cópia na fortaleza'],['classico-copias-derrota','Derrota na cripta'],['classico-copias-vitoria','Vitória na fortaleza'],['classico-copias-resgate','O resgate'],['classico-copias-melao','Jijimon entrega o Melão corrente'],['classico-balcao','O balcão do cânion'],['classico-trabalho','Convite de Monochromon'],['classico-encomenda','Pedido de Weedmon'],['classico-oferta','Confirmação do preço'],['classico-pechincha','Renegociação'],['classico-lucro','Lucro da venda'],['classico-meio-turno','Metade do turno'],['classico-fim-turno','Fechamento da loja'],['classico-monochromon','Monochromon na cidade'],['classico-cabine-pantano','Banheiro do pântano'],['classico-maquina-pm','Recuperação de PM na selva'],['classico-maquina-savana','Máquina de vendas na savana'],['classico-luta','Combate na floresta'],['classico-grupo2','Icemon e Hyogamon'],['classico-grupo3','Mudar alvo contra três inimigos'],['classico-area','Red Inferno em área'],['classico-ganhos','Bits e ganhos de atributos'],['classico-coleta','Coleta após a vitória'],['classico-discos','Itens de batalha'],['classico-resultado','Resultado do combate'],['classico-itens','Mochila'],['classico-status','Perfil do parceiro'],['classico-tecnicas','Técnicas'],['classico-evolucao','Histórico de evolução'],['classico-bonus','Treino bônus'],['porte-38','Drimogemon ao lado do treinador'],['visor-3','Agumon no visor 3D'],['servico-0','Banco de itens'],['classico-menu','Menu do parceiro'],['passeio-FRZL01','Terra Congelada'],['passeio-TROP01','Selva Tropical'],['passeio-FRZL02','Estrada de gelo'],['passeio-TROP02','Clareira da selva'],['banheiro-selva','Banheiro da Selva Tropical'],['atras-da-casa','Treinador atrás da casa'],['passeio-MAYO01_2','Desfiladeiro'],['modelos','Todos os modelos convertidos']]){
+ const link=document.createElement('a'),img=new Image(),texto=document.createElement('strong');
+ img.loading='lazy';img.alt=titulo;img.src=link.href='testes/'+foto+'.png';texto.textContent=titulo;
+ if(foto==='classico-guarda-bosque') link.id='bosque';
+ if(foto==='classico-forca-branca') link.id='gelo';
+ if(foto==='classico-penguinmon') link.id='curling';
+ if(foto==='classico-pantano-otamamon') link.id='pantano';
+ if(foto==='classico-arena-greymon') link.id='arena';
+ if(foto==='classico-copa-balcao') link.id='copa';
+ if(foto==='classico-expresso-entrada') link.id='expresso';
+ if(foto==='classico-horta-tanemon') link.id='horta';
+ if(foto==='classico-banca-vendedores') link.id='restaurante';
+ if(foto==='classico-vitrola') link.id='vitrola';
+ if(foto==='classico-menu-pesca') link.id='pesca';
+ if(foto==='classico-porta-selada') link.id='brinquedos';
+ if(foto==='classico-balcao') link.id='turno';
+ if(foto==='classico-forca-negra') link.id='mansao';
+ if(foto==='classico-nanimon-113') link.id='nanimon';
+ if(foto==='classico-entrada-monte') link.id='monte';
+ if(foto==='classico-analogman') link.id='desfecho';
+ if(foto==='classico-copias-pedido') link.id='copias';
+ link.append(img,texto);id('fotos').append(link);
+}
+</script>
+<script src="testes/recrutamentos.js"></script>
+<script>
+if(window.recrutamentos){
+ const marcos=window.recrutamentos,prontos=marcos.filter(l=>l[3]==='Implementado');
+ const soma=lista=>lista.reduce((total,l)=>total+Number(l[2]),0);
+ const restante=marcos.length-prontos.length;
+ if(!restante) id('estadoMarco').value='pronto';
+ id('nMarcos').textContent=prontos.length+' de '+marcos.length+' marcos com roteiro no PC';
+ id('pMarcos').max=marcos.length;id('pMarcos').value=prontos.length;
+ id('faltamMarcos').textContent=(restante?(restante===1?'Resta 1 marco':'Restam '+restante+' marcos')+' ('+(100*restante/marcos.length).toFixed(1).replace('.',',')+'%). ':'Todos os marcos têm roteiro. ')+'Os roteiros incluídos somam '+soma(prontos)+' de '+soma(marcos)+' pontos de prosperidade.';
+ function listarMarcos(){
+   const termo=limparBusca(id('buscarMarco').value),estado=id('estadoMarco').value,alvo=id('marcos');
+   alvo.replaceChildren();
+   const lista=marcos.filter(l=>(!estado||(l[3]==='Implementado')===(estado==='pronto'))&&limparBusca(l[1]+' '+l[4]).includes(termo));
+   id('qtMarcos').textContent=lista.length===1?'1 marco':lista.length+' marcos';
+   for(const [,nome,pontos,situacao,local] of lista){
+     const cel=document.createElement('div'),nomeCel=document.createElement('strong'),nota=document.createElement('span');
+     nomeCel.textContent=nome;
+     nota.textContent=[situacao==='Implementado'?'No PC':situacao,local,pontos+(pontos==='1'?' ponto':' pontos')].filter(Boolean).join(' · ');
+     cel.className=situacao==='Implementado'?'feito':'pendente';
+     cel.append(nomeCel,nota);alvo.append(cel);
+   }
+ }
+ id('estadoMarco').addEventListener('change',listarMarcos);id('buscarMarco').addEventListener('input',listarMarcos);
+ listarMarcos();
+}else{id('campanha').hidden=true}
+</script>
+<script src="testes/cenarios.js"></script>
+<script>
+if(window.ilhaPC){
+ const areas=window.ilhaPC.tabela.trimEnd().split(/\r?\n/).slice(1).map(s=>s.split('\t'));
+ const tipo=t=>areas.filter(r=>r[3]===t).length;
+ const total=areas.length, proprias=tipo('própria'), compartilhadas=tipo('compartilhada');
+ // Esta edição já inclui os 227 arquivos de terreno mesmo nas cópias com
+ // o índice gerado antes da introdução do campo "terreno" em verificacao.rs.
+ const legado=total===242&&proprias===14&&compartilhadas===1&&tipo('relevo')===227;
+ if(legado)for(const r of areas)if(r[3]==='relevo')r[3]='terreno';
+ const terrenos=tipo('terreno'),relevo=tipo('relevo');
+ const individual=r=>r[3]==='própria'||r[3]==='compartilhada';
+ const modeladas=proprias+compartilhadas, pendentes=total-modeladas;
+ const pct=n=>(100*n/Math.max(1,total)).toFixed(1).replace('.',',')+'%';
+ id('andamento').textContent=modeladas+' de '+total+' áreas usam malha própria ou compartilhada · '+pct(modeladas);
+ id('percentual').max=total;id('percentual').value=modeladas;
+ id('proprias').textContent=proprias;id('compartilhadas').textContent=compartilhadas;
+ id('terrenos').textContent=terrenos;id('relevo').textContent=relevo;
+ id('relevos').hidden=id('opcaoRelevo').hidden=!relevo;
+ id('totais').textContent=!pendentes?'Todas as áreas já usam malhas 3D. A revisão visual e os testes de campanha continuam.':pendentes+' de '+total+' áreas ainda usam terreno automático ou relevo ('+pct(pendentes)+').'+
+   (legado?' O relatório anterior ainda classifica os terrenos automáticos como relevo.':'');
+ const rotulo={'própria':'Malha própria','compartilhada':'Compartilhada','terreno':'Terreno automático','relevo':'Só com relevo'};
+ const chave=limparBusca;
+ function elemento(tipo,conteudo=''){
+   const e=document.createElement(tipo);e.textContent=conteudo;return e;
+ }
+ function listar(){
+   const texto=chave(id('busca').value),visual=id('visual').value,rede=id('rede').value;
+   const alvo=id('regioes');alvo.replaceChildren();let n=0,grupos=0;
+   for(const [pref,nome] of window.ilhaPC.regioes){
+     const grupo=areas.filter(r=>r[1].startsWith(pref));
+     const lista=grupo.filter(r=>(!visual||r[3]===visual)&&(!rede||r[6]===rede)&&chave([nome,r[1],r[2]].join(' ')).includes(texto));
+     if(!lista.length)continue;
+     n+=lista.length;grupos++;
+     const pronto=grupo.filter(individual).length;
+     const details=elemento('details'),summary=elemento('summary'),barra=elemento('progress');
+     barra.max=grupo.length;barra.value=pronto;barra.setAttribute('aria-label','Áreas com malha própria ou compartilhada em '+nome);
+     summary.append(elemento('strong',nome),barra,elemento('span',pronto+' de '+grupo.length+' com malha 3D'));
+     details.append(summary);details.open=!!texto||visual==='terreno';
+     for(const r of lista){
+       const item=elemento('div'),tipo=elemento('b',rotulo[r[3]]||r[3]);
+       item.className='linha';if(individual(r))tipo.className='ok';
+       const par=cenas.find(c=>codigoMapa(c)===r[1]);
+       const titulo=elemento(par?'a':'span',r[2]);
+       if(par){titulo.href='#mapa-'+atalhoMapa(par);titulo.setAttribute('aria-label','Comparar '+r[2])}
+       item.append(elemento('code',r[1]),titulo,tipo,elemento('span',r[5]+(r[5]==='1'?' saída':' saídas')),elemento('span',r[6]==='sim'?'Ligado à cidade':'Fora da rede da cidade'));
+       details.append(item);
+     }
+     alvo.append(details);
+   }
+   id('filtroInfo').textContent=n===0?(!terrenos && visual==='terreno'?'Nenhuma área usa terreno automático.':'Nenhuma área encontrada.'):n+(n===1?' mapa em ':' mapas em ')+grupos+(grupos===1?' região.':' regiões.')+' As barras mostram cada região inteira.';
+ }
+ for(const nome of ['busca','visual','rede'])id(nome).addEventListener('input',listar);
+ filtrarPendentes=()=>{
+   id('busca').value='';id('rede').value='';id('visual').value='terreno';listar();
+ };
+ if(window.location?.hash==='#pendentes')filtrarPendentes();else listar();
+}
+</script>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Som · Digimon World Cel 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1624;color:#fbf4e9;font:16px/1.5 'Segoe UI',sans-serif}
+main{margin:auto;max-width:860px;padding:5vh 22px}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #354958;padding-bottom:15px}
+label,small,header b{color:#69ead5;letter-spacing:.12em;font-size:13px;font-weight:700}
+a{color:#8cf4e2;text-underline-offset:4px}p{color:#c5d4e5}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.035em;margin:.9em 0 .35em}
+button,select{font:inherit;color:#eff6fc;border-radius:11px;background:#17283b;border:1px solid #476377;cursor:pointer;padding:10px 16px}
+button:hover{border-color:#8cf4e2}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd177;outline-offset:4px}
+button[aria-pressed=true]{background:#71edd8;color:#0c2333;font-weight:650;border-color:transparent}
+section{margin:28px 0 16px;background:#132339;border:1px solid #33495e;border-radius:20px;padding:clamp(16px,4vw,32px)}
+.row{justify-content:space-between}#play{background:#ffd177;color:#202338;font-weight:700;min-width:120px;border:0}
+#scope{height:135px;position:relative;margin:30px 0 0}
+canvas{width:100%;height:100%;background:#0e1d30;border-radius:12px}
+input{width:100%;margin:8px 0 20px;accent-color:#ffcc74;cursor:pointer}
+time{font-variant-numeric:tabular-nums;color:#bbcede}
+#hint{font-size:14px;margin-bottom:0}#hint a{margin-right:12px}
+@media(max-width:520px){nav{gap:7px}button,select{padding:10px 11px}#scope{height:92px}}
+</style>
+<main>
+<header><b>DIGIMON WORLD CEL 4</b><nav><a href="Cenarios.html">Cenários</a><a href="Revisao.html#novos">Modelos 3D</a></nav></header>
+<h1>Compare o som do jogo</h1>
+<p>Escolha uma cena, dê o play e alterne com <b>A</b> e <b>B</b>. Os dois trechos tocam em sincronia para você ouvir a diferença no mesmo ponto da música.</p>
+<section>
+<div class="row"><select id="scene" aria-label="Cena"><option value="cidade">File City</option><option value="mata">Floresta Nativa</option><option value="batalha">Primeira batalha</option></select>
+<small>ESTÉREO · 44,1 kHz</small></div>
+<div id="scope"><canvas id="graph" aria-hidden="true"></canvas></div>
+<input id="seek" aria-label="Posição" type="range" min="0" max="14" value="0" step=".01">
+<div class="row"><nav><button id="play">Ouvir</button><time id="timer">0,0 / 14,0 s</time></nav>
+<nav><button id="a" aria-pressed="false">A · Original</button><button id="b" aria-pressed="true">B · Aprimorado</button></nav></div>
+<p id="hint"></p><p id="err" role="alert" hidden></p>
+</section>
+<p>O modo aprimorado ajusta graves, médios e presença, amplia levemente o estéreo e suaviza picos. A música e os efeitos fazem parte da mesma gravação. No jogo, pressione <b>F9</b> para comparar.</p>
+</main>
+<script id="clips" type="application/json">__CLIPS__</script>
+<script>
+const $=id=>document.getElementById(id),clips=JSON.parse($('clips').textContent)
+const seek=$('seek'), graph=$('graph'), g=graph.getContext('2d')
+let ctx, sources=[], gains=[], pos=0, started=0, wet=true, frame=0, running=false, resume=false
+let pair,peaks,duration
+function selectClip(){
+ stop()
+ resume=false
+ const key=$('scene').value
+ pair=clips[key].map(data=>new Int16Array(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer))
+ duration=pair[0].length/88200
+ peaks=pair.map(buf=>{
+   const list=new Float32Array(186)
+   for(let i=0;i<buf.length;i++){
+      const j=Math.floor(i*list.length/buf.length)
+      list[j]=Math.max(list[j],Math.abs(buf[i])/32768)
+   }
+   return list
+ })
+ pos=0;seek.max=duration
+ $('hint').innerHTML='<a href="previas/som/'+key+'.wav">WAV original</a><a href="previas/som/'+key+'-cel.wav">WAV aprimorado</a>'
+ paint()
+}
+// As duas faixas são agendadas no futuro. Até esse instante o marcador fica na posição escolhida.
+function position(){return running?pos+Math.max(0,ctx.currentTime-started):pos}
+function paint(){
+ const t=position()
+ if(t>=duration && running){stop();pos=0;paint();return}
+ seek.value=t
+ $('timer').textContent=(t.toFixed(1)+' / '+duration.toFixed(1)+' s').replaceAll('.',',')
+ const w=graph.width=graph.clientWidth*2,h=graph.height=graph.clientHeight*2
+ const p=peaks[+wet],step=w/p.length
+ for(let i=0;i<p.length;i++){
+    const s=Math.max(2,Math.sqrt(p[i])*h*.86)
+    g.fillStyle=i/p.length<t/duration?'#ffcd77':wet?'#5edac9':'#96bdea'
+    g.fillRect(i*step,(h-s)/2,step*.68,s)
+ }
+ g.fillStyle='#fcf6dd';g.fillRect(t*w/duration,0,3,h)
+ if(running)frame=requestAnimationFrame(paint)
+}
+function stop(){
+ pos=position()
+ running=false
+ sources.forEach(s=>{s.stop();s.disconnect()})
+ gains.forEach(n=>n.disconnect())
+ sources=[];gains=[]
+ cancelAnimationFrame(frame);$('play').textContent='Ouvir'
+}
+function start(){
+ const current=sources
+ function blocked(){
+    if(current!==sources)return
+    stop();$('err').hidden=false;$('err').textContent='Use os links WAV acima para ouvir no seu reprodutor.'
+ }
+ try{
+    $('err').hidden=true
+    ctx??=new AudioContext()
+    ctx.resume().catch(blocked)
+    if(pos>=duration-.01)pos=0
+    pair.forEach((pcm,k)=>{
+       const b=ctx.createBuffer(2,pcm.length/2,44100)
+       for(let ch=0;ch<2;ch++){
+          const dst=b.getChannelData(ch)
+          for(let i=0;i<dst.length;i++)dst[i]=pcm[2*i+ch]/32768
+       }
+       const s=ctx.createBufferSource(),gain=ctx.createGain()
+       s.buffer=b;gain.gain.value=Number(k===+wet)
+       s.connect(gain).connect(ctx.destination)
+       sources.push(s);gains.push(gain)
+    })
+    started=ctx.currentTime+.025
+    sources.forEach(s=>s.start(started,pos))
+    running=true;$('play').textContent='Pausar';paint()
+ }catch(e){blocked()}
+}
+function toggle(v){
+ wet=v
+ $('a').setAttribute('aria-pressed',String(!v));$('b').setAttribute('aria-pressed',String(v))
+ gains.forEach((n,i)=>n.gain.setTargetAtTime(Number(i===+v),ctx.currentTime,.005))
+ if(!running)paint()
+}
+$('a').onclick=()=>toggle(false);$('b').onclick=()=>toggle(true)
+$('play').onclick=()=>{
+ resume=false
+ if(running){stop();paint()}else start()
+}
+$('scene').onchange=selectClip
+seek.oninput=()=>{resume=running||resume;stop();pos=Number(seek.value);paint()}
+seek.onchange=()=>{if(resume)start();resume=false}
+document.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target===$('scene'))return
+ if(['a','b'].includes(e.key.toLowerCase()))toggle(e.key.toLowerCase()==='b')
+}
+window.onresize=()=>{if(!running)paint()}
+selectClip()
+</script></html>

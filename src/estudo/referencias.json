@@ -1,0 +1,1052 @@
+{
+  "1": {
+    "nome": "Botamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/botamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "2": {
+    "nome": "Koromon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/koromon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "3": {
+    "nome": "Agumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/agumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "4": {
+    "nome": "Betamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/betamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "5": {
+    "nome": "Greymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/greymon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "6": {
+    "nome": "Devimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/devimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "7": {
+    "nome": "Airdramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/airdramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "8": {
+    "nome": "Tyrannomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/tyrannomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "9": {
+    "nome": "Meramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/meramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "10": {
+    "nome": "Seadramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/seadramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "11": {
+    "nome": "Numemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/numemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "12": {
+    "nome": "MetalGreymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/metalgreymon-blue/",
+    "tipo": "Modelo 3D em cinco vistas · MetalGreymon (Blue)"
+  },
+  "13": {
+    "nome": "Mamemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/mamemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "14": {
+    "nome": "Monzaemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/monzaemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "15": {
+    "nome": "Punimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/punimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "16": {
+    "nome": "Tsunomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/tsunomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "17": {
+    "nome": "Gabumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/gabumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "18": {
+    "nome": "Elecmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/elecmon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "19": {
+    "nome": "Kabuterimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/kabuterimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "20": {
+    "nome": "Angemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/angemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "21": {
+    "nome": "Birdramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/birdramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "22": {
+    "nome": "Garurumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/garurumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "23": {
+    "nome": "Frigimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/frigimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "24": {
+    "nome": "Whamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/whamon/",
+    "tipo": "Modelo 3D em cinco vistas · Whamon (Ultimate)"
+  },
+  "25": {
+    "nome": "Vegiemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/vegiemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "26": {
+    "nome": "SkullGreymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/skullgreymon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "27": {
+    "nome": "MetalMamemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/metalmamemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "28": {
+    "nome": "Vademon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/vademon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "29": {
+    "nome": "Poyomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/poyomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "30": {
+    "nome": "Tokomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/tokomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "31": {
+    "nome": "Patamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/patamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "32": {
+    "nome": "Kunemon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=kunemon",
+    "tipo": "Ilustração oficial"
+  },
+  "33": {
+    "nome": "Unimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/unimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "34": {
+    "nome": "Ogremon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/ogremon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "35": {
+    "nome": "Shellmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/shellmon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "36": {
+    "nome": "Centarumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/centarumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "37": {
+    "nome": "Bakemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/bakemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "38": {
+    "nome": "Drimogemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/drimogemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "39": {
+    "nome": "Sukamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/sukamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "40": {
+    "nome": "Andromon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/andromon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "41": {
+    "nome": "Giromon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=giromon",
+    "tipo": "Ilustração oficial"
+  },
+  "42": {
+    "nome": "Etemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/etemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "43": {
+    "nome": "Yuramon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=yuramon",
+    "tipo": "Ilustração oficial"
+  },
+  "44": {
+    "nome": "Tanemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/tanemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "45": {
+    "nome": "Biyomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/biyomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "46": {
+    "nome": "Palmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/palmon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "47": {
+    "nome": "Monochromon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/monochromon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "48": {
+    "nome": "Leomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/leomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "49": {
+    "nome": "Coelamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/coelamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "50": {
+    "nome": "Kokatorimon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=cockatrimon",
+    "tipo": "Ilustração oficial"
+  },
+  "51": {
+    "nome": "Kuwagamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/kuwagamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "52": {
+    "nome": "Mojyamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/mojyamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "53": {
+    "nome": "Nanimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/nanimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "54": {
+    "nome": "Megadramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/megadramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "55": {
+    "nome": "Piximon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/piximon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "56": {
+    "nome": "Digitamamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/digitamamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "57": {
+    "nome": "Penguinmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/penmon/",
+    "tipo": "Modelo 3D em cinco vistas · Penmon"
+  },
+  "58": {
+    "nome": "Ninjamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=igamon",
+    "tipo": "Ilustração oficial"
+  },
+  "59": {
+    "nome": "Phoenixmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/phoenixmon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "60": {
+    "nome": "H-Kabuterimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/herculeskabuterimon/",
+    "tipo": "Modelo 3D em cinco vistas · HerculesKabuterimon"
+  },
+  "61": {
+    "nome": "MegaSeadramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/megaseadramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "63": {
+    "nome": "Panjyamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/iceleomon/",
+    "tipo": "Modelo 3D em cinco vistas · IceLeomon"
+  },
+  "64": {
+    "nome": "Gigadramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/gigadramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "65": {
+    "nome": "MetalEtemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/metaletemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "66": {
+    "nome": "Myotismon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/myotismon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "67": {
+    "nome": "Yanmamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=yammamon",
+    "tipo": "Ilustração oficial"
+  },
+  "68": {
+    "nome": "Gotsumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/gotsumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "69": {
+    "nome": "Flarerizamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=flarelizamon",
+    "tipo": "Ilustração oficial"
+  },
+  "70": {
+    "nome": "WaruMonzaemon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=warumonzaemon",
+    "tipo": "Ilustração oficial"
+  },
+  "71": {
+    "nome": "SnowAgumon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=yukiagumon",
+    "tipo": "Ilustração oficial"
+  },
+  "72": {
+    "nome": "Hyogamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/hyogamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "73": {
+    "nome": "PlatinumSukamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/platinumsukamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "74": {
+    "nome": "Dokunemon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=dokunemon",
+    "tipo": "Ilustração oficial"
+  },
+  "75": {
+    "nome": "ShimaUnimon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=shimaunimon",
+    "tipo": "Ilustração oficial"
+  },
+  "76": {
+    "nome": "Tankmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/tankmon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "77": {
+    "nome": "RedVegiemon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=redvegimon",
+    "tipo": "Ilustração oficial"
+  },
+  "78": {
+    "nome": "J-Mojyamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=junglemojamon",
+    "tipo": "Ilustração oficial"
+  },
+  "79": {
+    "nome": "NiseDrimogemon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference/detail.php?directory_name=nisedrimogemon",
+    "tipo": "Ilustração oficial"
+  },
+  "80": {
+    "nome": "Goburimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/goblimon/",
+    "tipo": "Modelo 3D em cinco vistas · Goblimon"
+  },
+  "81": {
+    "nome": "MudFrigimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/mudfrigimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "82": {
+    "nome": "Psychemon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=psychemon",
+    "tipo": "Ilustração oficial"
+  },
+  "83": {
+    "nome": "ModokiBetamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=modokibetamon",
+    "tipo": "Ilustração oficial"
+  },
+  "84": {
+    "nome": "ToyAgumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/toyagumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "85": {
+    "nome": "Piddomon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=pidmon",
+    "tipo": "Ilustração oficial"
+  },
+  "86": {
+    "nome": "Aruraumon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=alraumon",
+    "tipo": "Ilustração oficial"
+  },
+  "87": {
+    "nome": "Geremon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/geremon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "88": {
+    "nome": "Vermilimon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=vermillimon",
+    "tipo": "Ilustração oficial"
+  },
+  "89": {
+    "nome": "Fugamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/fugamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "90": {
+    "nome": "Tekkamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=tekkamon",
+    "tipo": "Ilustração oficial"
+  },
+  "91": {
+    "nome": "MoriShellmon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=morishellmon",
+    "tipo": "Ilustração oficial"
+  },
+  "92": {
+    "nome": "Guardromon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/guardromon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "93": {
+    "nome": "Muchomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/muchomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "94": {
+    "nome": "Icemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/icemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "95": {
+    "nome": "Akatorimon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=akatorimon",
+    "tipo": "Ilustração oficial"
+  },
+  "96": {
+    "nome": "Tsukaimon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=tukaimon",
+    "tipo": "Ilustração oficial"
+  },
+  "97": {
+    "nome": "Sharmamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/shamamon/",
+    "tipo": "Modelo 3D em cinco vistas · Shamamon"
+  },
+  "98": {
+    "nome": "ClearAgumon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=clearagumon",
+    "tipo": "Ilustração oficial"
+  },
+  "99": {
+    "nome": "Weedmon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=zassoumon",
+    "tipo": "Ilustração oficial"
+  },
+  "100": {
+    "nome": "IceDevimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/icedevimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "101": {
+    "nome": "Darkrizamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=darklizamon",
+    "tipo": "Ilustração oficial"
+  },
+  "102": {
+    "nome": "SandYanmamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=sandyammamon",
+    "tipo": "Ilustração oficial"
+  },
+  "103": {
+    "nome": "SnowGoburimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/snowgoblimon/",
+    "tipo": "Modelo 3D em cinco vistas · SnowGoblimon"
+  },
+  "104": {
+    "nome": "BlueMeramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/bluemeramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "105": {
+    "nome": "Gururumon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=gururumon",
+    "tipo": "Ilustração oficial"
+  },
+  "106": {
+    "nome": "Saberdramon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=saberdramon",
+    "tipo": "Ilustração oficial"
+  },
+  "107": {
+    "nome": "Soulmon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=soulmon",
+    "tipo": "Ilustração oficial"
+  },
+  "108": {
+    "nome": "Rockmon",
+    "jogo": "Wikimon",
+    "url": "https://wikimon.net/Golemon_%28PS%29",
+    "tipo": "Perfil de Golemon (PS) / Rockmon"
+  },
+  "109": {
+    "nome": "Otamamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/otamamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "110": {
+    "nome": "Gekomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/gekomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "111": {
+    "nome": "Tentomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/tentomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "112": {
+    "nome": "WaruSeadramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/waruseadramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "113": {
+    "nome": "Meteormon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/meteormon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "115": {
+    "nome": "Machinedramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/machinedramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "117": {
+    "nome": "Jijimon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=jijimon",
+    "tipo": "Ilustração oficial"
+  },
+  "119": {
+    "nome": "ShogunGekomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/shogungekomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "120": {
+    "nome": "King of Sukamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference/detail.php?directory_name=greatkingscumon",
+    "tipo": "Ilustração oficial"
+  },
+  "121": {
+    "nome": "Cherrymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/cherrymon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "122": {
+    "nome": "Hagurumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/hagurumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "123": {
+    "nome": "Tinmon",
+    "jogo": "Wikimon",
+    "url": "https://wikimon.net/Blikmon",
+    "tipo": "Perfil de Blikmon / Tinmon"
+  },
+  "124": {
+    "nome": "Master Tyrannomon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=mastertyranomon",
+    "tipo": "Ilustração oficial"
+  },
+  "125": {
+    "nome": "Goburimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/goblimon/",
+    "tipo": "Modelo 3D em cinco vistas · Goblimon"
+  },
+  "126": {
+    "nome": "Brachiomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/brachiomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "127": {
+    "nome": "DemiMeramon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=petimeramon",
+    "tipo": "Ilustração oficial"
+  },
+  "128": {
+    "nome": "Betamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/betamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "129": {
+    "nome": "Greymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/greymon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "130": {
+    "nome": "Devimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/devimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "131": {
+    "nome": "Airdramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/airdramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "132": {
+    "nome": "Tyrannomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/tyrannomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "133": {
+    "nome": "Meramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/meramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "134": {
+    "nome": "Seadramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/seadramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "135": {
+    "nome": "Numemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/numemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "136": {
+    "nome": "MetalGreymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/metalgreymon-blue/",
+    "tipo": "Modelo 3D em cinco vistas · MetalGreymon (Blue)"
+  },
+  "137": {
+    "nome": "Mamemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/mamemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "138": {
+    "nome": "Monzaemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/monzaemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "139": {
+    "nome": "Gabumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/gabumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "140": {
+    "nome": "Elecmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/elecmon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "141": {
+    "nome": "Kabuterimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/kabuterimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "142": {
+    "nome": "Angemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/angemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "143": {
+    "nome": "Birdramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/birdramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "144": {
+    "nome": "Garurumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/garurumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "145": {
+    "nome": "Frigimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/frigimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "146": {
+    "nome": "Whamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/whamon/",
+    "tipo": "Modelo 3D em cinco vistas · Whamon (Ultimate)"
+  },
+  "147": {
+    "nome": "Vegiemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/vegiemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "148": {
+    "nome": "SkullGreymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/skullgreymon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "149": {
+    "nome": "MetalGreymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/metalmamemon/",
+    "tipo": "Modelo 3D em cinco vistas · MetalMamemon (EMTM)"
+  },
+  "150": {
+    "nome": "Vademon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/vademon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "151": {
+    "nome": "Patamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/patamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "152": {
+    "nome": "Kunemon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=kunemon",
+    "tipo": "Ilustração oficial"
+  },
+  "153": {
+    "nome": "Unimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/unimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "154": {
+    "nome": "Ogremon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/ogremon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "155": {
+    "nome": "Shellmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/shellmon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "156": {
+    "nome": "Centarumon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/centarumon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "157": {
+    "nome": "Bakemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/bakemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "158": {
+    "nome": "Drimogemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/drimogemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "159": {
+    "nome": "Sukamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/sukamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "160": {
+    "nome": "Andromon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/andromon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "161": {
+    "nome": "Giromon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=giromon",
+    "tipo": "Ilustração oficial"
+  },
+  "162": {
+    "nome": "Etemon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/etemon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "163": {
+    "nome": "Biyomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/biyomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "164": {
+    "nome": "Palmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/palmon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "165": {
+    "nome": "Monochromon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/monochromon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "166": {
+    "nome": "Leomon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/leomon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "167": {
+    "nome": "Coelamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/coelamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "168": {
+    "nome": "Kokatorimon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=cockatrimon",
+    "tipo": "Ilustração oficial"
+  },
+  "169": {
+    "nome": "Kuwagamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/kuwagamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "170": {
+    "nome": "Mojyamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/mojyamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "171": {
+    "nome": "Nanimon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/nanimon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "172": {
+    "nome": "Megadramon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/megadramon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "173": {
+    "nome": "Piximon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/piximon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "174": {
+    "nome": "Digitamamon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/digitamamon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "175": {
+    "nome": "Ninjamon",
+    "jogo": "Digimon Encyclopedia",
+    "url": "https://digimon.net/reference_en/detail.php?directory_name=igamon",
+    "tipo": "Ilustração oficial"
+  },
+  "176": {
+    "nome": "Penguinmon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/penmon/",
+    "tipo": "Modelo 3D em cinco vistas · Penmon"
+  },
+  "177": {
+    "nome": "Myotismon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/myotismon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "178": {
+    "nome": "Greymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/greymon/",
+    "tipo": "Modelo 3D em cinco vistas"
+  },
+  "179": {
+    "nome": "MetalGreymon",
+    "jogo": "Digimon Story: Time Stranger",
+    "url": "https://digimon-story.mtwildwood.net/digimon/metalgreymon-blue/",
+    "tipo": "Modelo 3D em cinco vistas · MetalGreymon (Blue)"
+  }
+}

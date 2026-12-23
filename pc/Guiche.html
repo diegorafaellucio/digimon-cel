@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agumon no banco · Cidade Arquivo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091622;color:#f5f8fb;font:17px/1.55 system-ui,sans-serif}
+main{width:min(94%,1100px);margin:auto;padding:clamp(18px,4vw,56px) 0}
+nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a,small{color:#75ecd6}small{font-weight:750;letter-spacing:.1em}
+a{text-underline-offset:.22em}h1{font-size:clamp(28px,4.4vw,48px);line-height:1.2;margin:.6em 0 .3em}
+p{max-width:80ch;color:#c6d6e2;margin:0 0 1em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+figure{overflow:hidden;background:#13283c;border-radius:16px;margin:0;border:1px solid #365469}
+figcaption{padding:12px 16px;line-height:1.4}
+.det{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;position:relative}
+.det img{width:400%;max-width:none;position:absolute;top:-62.222%;left:-196.875%}
+strong{color:#ffc871}figure+figure strong{color:#75ecd6}
+details{margin:24px 0}summary{cursor:pointer;color:#75ecd6}details img{width:100%;display:block;margin:18px auto;border-radius:12px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ffc871;outline-offset:-3px}
+@media(max-width:650px){section{grid-template-columns:1fr}body{font-size:16px}}
+</style>
+<main>
+<nav><small>CIDADE ARQUIVO · BANCO DE ITENS</small><a href="Progresso.html#betamon">Voltar ao percurso</a></nav>
+<h1>Agumon atrás do balcão</h1>
+<p>A parede do cofre encobria os olhos e o focinho de Agumon. Ele agora fica sobre um apoio atrás do balcão, de frente para o jogador. A área onde se aperta X para falar com ele continua no mesmo lugar.</p>
+<section>
+<figure><a class="det" href="testes/rota-banco-BD0BC162.png"><img alt="Antes, só parte do corpo de Agumon era visível" src="testes/rota-banco-BD0BC162.png"></a><figcaption><strong>Antes</strong> · Rosto encoberto pelo cofre</figcaption></figure>
+<figure><a class="det" href="testes/guiche-corrigido.png"><img alt="Depois, Agumon olha para o jogador por cima do balcão" src="testes/guiche-corrigido.png"></a><figcaption><strong>Depois</strong> · Rosto visível e pés atrás do balcão</figcaption></figure>
+</section>
+<p>As duas capturas mostram a mesma parada no banco após recrutar Betamon. O teste verificou a visibilidade do rosto e a posição do balcão em 24 instantes da animação. O depósito e a retirada do item também passaram.</p>
+<details open><summary>Ver a sala inteira após o ajuste</summary><img src="testes/guiche-corrigido.png" width="1280" alt="Visão completa do banco, com o jogador diante de Agumon"></details>
+</main>
+</html>
