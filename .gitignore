@@ -1,9 +1,9 @@
-# A raiz e pc/ também são diretórios de instalação. Só incluir os fontes.
+# The root and pc/ also hold local installations. Track only the listed project files.
 /*
 !/.gitignore
 !/.gitattributes
 !/README.md
-!/LEIA-ME.md
+!/PREVIEWS.md
 !/portable.txt
 !/licencas/
 !/src/
@@ -13,6 +13,7 @@
 !/pc/Cargo.lock
 !/pc/COMPILAR.ps1
 !/pc/LEIA-ME.md
+!/pc/README.md
 !/pc/*.py
 !/pc/*.mjs
 !/pc/*.cjs
@@ -21,11 +22,11 @@
 !/pc/Progresso.html
 !/pc/src/
 
-# Saídas de exportar-luz.py e dos geradores de poses e efeitos.
+# Local output from exportar-luz.py and the pose and effect generators.
 /pc/src/*.in
 /pc/src/origem_estatica.rs
 
-# Medições numéricas usadas pelas asserções Rust e índices da galeria.
+# Numeric fixtures used by Rust tests and gallery indexes.
 !/pc/testes/
 /pc/testes/*
 !/pc/testes/chama-mayo00.tsv
@@ -39,7 +40,7 @@
 !/pc/testes/cenarios.js
 !/pc/testes/recrutamentos.js
 
-# Os dois módulos de comparação são usados por src/modelos/ensaio.mjs.
+# Two comparison modules used by src/modelos/ensaio.mjs.
 !/local/
 /local/*
 !/local/modelos/
@@ -47,7 +48,7 @@
 !/local/modelos/antes-pelo.mjs
 !/local/modelos/shader-antes.mjs
 
-# Dados de instalação, mídia e caches, mesmo dentro dos diretórios de código.
+# Exclude local game data, media and caches even within source directories.
 .env*
 *.key
 *.pfx
